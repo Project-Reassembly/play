@@ -6,7 +6,7 @@ Registries.corps.add("scrap", {
   alias: "URoW",
   color: Decoration.colours.s,
   icon: "icon.scrap",
-  description:
+  /*#cmft*/ description:
     "Stranded on this planet long ago, their original technology was lost to time.\nNow they defend it with makeshift weapons and tools, along with whatever remains of what existed long ago.",
   player: "scrap-player",
   preview: true,
@@ -17,7 +17,7 @@ Registries.corps.add("iti", {
   alias: "ITI",
   color: Decoration.colours.i,
   icon: "icon.iti",
-  description:
+  /*#cmft*/ description:
     "Large tech company, based on Earth.\n\nDelivers quality products at a fairly affordable price, although some consider them a luxury company.\n\nRun by humans, staffed by constructs.",
   player: "integrity",
 });
@@ -27,7 +27,7 @@ Registries.corps.add("ccc", {
   alias: "3C",
   color: Decoration.colours.h,
   icon: "icon.ccc",
-  description:
+  /*#cmft*/ description:
     "A now-independent branch of InfiniTech Industries, focused on space-time manipulation.\nThe self-employed time police.",
   player: "endeavour",
   preview: true,
@@ -39,7 +39,7 @@ Registries.corps.add("peti", {
   alias: "PETI",
   color: Decoration.colours.p,
   icon: "icon.peti",
-  description:
+  /*#cmft*/ description:
     "Small yet growing organisation manufacturing new types of technology.\nThey don't bother testing properly, so their tech may be unstable.\n\nThey have mostly military contracts, although criminal organisations have taken an interest in their tech too.",
   namescale: 0.75,
   player: "proton",

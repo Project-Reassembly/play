@@ -1,5 +1,5 @@
 import { construct } from "../../core/constructor.js";
-import { turn } from "../../core/number.js";
+import { _turn, turn } from "../../core/number.js";
 import { RegisteredItem } from "../../core/registered-item.js";
 import { Registries } from "../../core/registry.js";
 import { rotatedImg } from "../../core/ui.js";
@@ -37,14 +37,8 @@ class EntityPart extends RegisteredItem {
   getPosFrom(x, y, direction, mirrored = false, xoff = 0, yoff = 0) {
     let facing = radians(direction + this.rotation * (mirrored ? -1 : 1));
     return {
-      x:
-        x +
-        (this.xOffset + xoff) * Math.cos(facing) -
-        (this.yOffset + yoff) * Math.sin(facing) * (mirrored ? -1 : 1),
-      y:
-        y +
-        (this.xOffset + xoff) * Math.sin(facing) +
-        (this.yOffset + yoff) * Math.cos(facing) * (mirrored ? -1 : 1),
+      x: x + (this.xOffset + xoff) * Math.cos(facing) - (this.yOffset + yoff) * Math.sin(facing) * (mirrored ? -1 : 1),
+      y: y + (this.xOffset + xoff) * Math.sin(facing) + (this.yOffset + yoff) * Math.cos(facing) * (mirrored ? -1 : 1),
       direction: facing + this.postRot,
     };
   }
@@ -92,14 +86,8 @@ class LegComponent extends EntityPart {
     let facing = radians(direction + this.rotation * (mirrored ? -1 : 1));
     let offset = Math.sin(this._cycleAmount / (this.cycleLength * PI)) * (mirrored ? -1 : 1);
     return {
-      x:
-        x +
-        (this.xOffset + this.stepMagnitude * offset + xoff) * Math.cos(facing) -
-        (this.yOffset + yoff) * Math.sin(facing) * (mirrored ? -1 : 1),
-      y:
-        y +
-        (this.xOffset + this.stepMagnitude * offset + xoff) * Math.sin(facing) +
-        (this.yOffset + yoff) * Math.cos(facing) * (mirrored ? -1 : 1),
+      x: x + (this.xOffset + this.stepMagnitude * offset + xoff) * Math.cos(facing) - (this.yOffset + yoff) * Math.sin(facing) * (mirrored ? -1 : 1),
+      y: y + (this.xOffset + this.stepMagnitude * offset + xoff) * Math.sin(facing) + (this.yOffset + yoff) * Math.cos(facing) * (mirrored ? -1 : 1),
       direction: facing,
     };
   }
@@ -120,27 +108,16 @@ class WeaponComponent extends EntityPart {
   cumulative = false;
   postRecoil = false;
   getPosFrom(x, y, direction, mirrored = false, xoff = 0, yoff = 0) {
-    let facing = radians(
-      direction + (this.rotation + (this.postRecoil ? 0 : this._rotRecoiled)) * (mirrored ? -1 : 1),
-    );
+    let facing = radians(direction + (this.rotation + (this.postRecoil ? 0 : this._rotRecoiled)) * (mirrored ? -1 : 1));
     return {
-      x:
-        x +
-        (this.xOffset - this._recoiled + xoff) * Math.cos(facing) -
-        (this.yOffset + yoff) * Math.sin(facing) * (mirrored ? -1 : 1),
-      y:
-        y +
-        (this.xOffset - this._recoiled + xoff) * Math.sin(facing) +
-        (this.yOffset + yoff) * Math.cos(facing) * (mirrored ? -1 : 1),
-      direction:
-        facing +
-        radians(this.postRot + (this.postRecoil ? this._rotRecoiled : 0)) * (mirrored ? -1 : 1),
+      x: x + (this.xOffset - this._recoiled + xoff) * Math.cos(facing) - (this.yOffset + yoff) * Math.sin(facing) * (mirrored ? -1 : 1),
+      y: y + (this.xOffset - this._recoiled + xoff) * Math.sin(facing) + (this.yOffset + yoff) * Math.cos(facing) * (mirrored ? -1 : 1),
+      direction: facing + radians(this.postRot + (this.postRecoil ? this._rotRecoiled : 0)) * (mirrored ? -1 : 1),
     };
   }
   trigger(recoilFactor = 1, rotationalRecoilFactor = 1) {
     this._recoiled = (this.cumulative ? this._recoiled : 0) + this.recoil * recoilFactor;
-    this._rotRecoiled =
-      (this.cumulative ? this._rotRecoiled : 0) + this.rotationalRecoil * rotationalRecoilFactor;
+    this._rotRecoiled = (this.cumulative ? this._rotRecoiled : 0) + this.rotationalRecoil * rotationalRecoilFactor;
   }
   tick(entity) {
     super.tick(entity);
@@ -201,10 +178,8 @@ class DestructibleComponent extends ShootableObject {
   getPosFrom(x, y, direction, mirrored = false) {
     let facing = radians(direction + this.rotation * (mirrored ? -1 : 1));
     return {
-      x:
-        x + this.xOffset * Math.cos(facing) - this.yOffset * Math.sin(facing) * (mirrored ? -1 : 1),
-      y:
-        y + this.xOffset * Math.sin(facing) + this.yOffset * Math.cos(facing) * (mirrored ? -1 : 1),
+      x: x + this.xOffset * Math.cos(facing) - this.yOffset * Math.sin(facing) * (mirrored ? -1 : 1),
+      y: y + this.xOffset * Math.sin(facing) + this.yOffset * Math.cos(facing) * (mirrored ? -1 : 1),
       direction: facing,
     };
   }
@@ -224,10 +199,7 @@ class WeaponisedComponent extends EntityPart {
   weapon = {};
   _ticked = false;
   init() {
-    this.weapon =
-      typeof this.weapon === "string" ?
-        construct(Registries.items.get(this.weapon), "weapon")
-      : construct(this.weapon, "weapon");
+    this.weapon = typeof this.weapon === "string" ? construct(Registries.items.get(this.weapon), "weapon") : construct(this.weapon, "weapon");
     this.weapon.component = this;
   }
   tick(entity) {
@@ -235,17 +207,8 @@ class WeaponisedComponent extends EntityPart {
 
     if (entity.target) {
       let pos = this.getPosOn(entity);
-      this.postRot =
-        radians(
-          turn(
-            degrees(this.postRot + entity.directionRad),
-            pos.x,
-            pos.y,
-            entity.target.x,
-            entity.target.y,
-            entity.turnSpeed * 2,
-          ).direction,
-        ) - entity.directionRad;
+      turn(this.postRot + entity.directionRad, pos.x, pos.y, entity.target.x, entity.target.y, entity.turnSpeed * 2);
+      this.postRot = _turn.direction - entity.directionRad;
 
       // new Vector(entity.target.x, entity.target.y).sub(this.getPosOn(entity))
       //   .angleRad - entity.directionRad || this.postRot;

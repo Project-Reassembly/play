@@ -29,9 +29,9 @@ export class BulletInstance extends PhysicalObject {
   lastpos = Vector.ZERO;
   constructor() {
     super();
-    delete this.registryName;
-    delete this.type;
-    delete this.hitSize;
+    this.registryName = undefined;
+    this.type = undefined;
+    this.hitSize = undefined;
   }
   init() {
     super.init();

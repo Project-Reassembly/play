@@ -1,7 +1,7 @@
 import { col } from "../../../core/color.js";
 import { construct, constructFromType } from "../../../core/constructor.js";
 import { ImageContainer } from "../../../core/image.js";
-import { roundNum, turn, Vector } from "../../../core/number.js";
+import { _turn, roundNum, turn, Vector } from "../../../core/number.js";
 import { debug } from "../../../play/debug.js";
 import { autoScaledEffect } from "../../../play/effects.js";
 import { blockSize } from "../../../scaling.js";
@@ -16,6 +16,7 @@ import { Container } from "../container.js";
 
 /**Standalone turret block, fires a single weapon which can't be replaced. */
 class Turret extends Container {
+  health = 350;
   timer = new Timer();
   ammoUse = 1;
   shootX = 15;
@@ -24,10 +25,10 @@ class Turret extends Container {
   shoot = new WeaponShootConfiguration();
 
   gunCanFire = false;
-  gunDirection = 0;
-  get gunDirectionRad() {
-    return (this.gunDirection / 180) * Math.PI;
+  get gunDirection() {
+    return (this.gunDirectionRad * 180) / Math.PI;
   }
+  gunDirectionRad = 0;
   range = 180;
   turnSpeed = 5;
   shootCone = -1;
@@ -64,7 +65,10 @@ class Turret extends Container {
     this.component = construct(this.component, "component");
     this.shoot = constructFromType(this.shoot, WeaponShootConfiguration);
     this.bullets = constructFromType(this.bullets, WeaponBulletConfiguration);
+    // make turnspeed and cone radians
+    this.turnSpeed = this.turnSpeed / 180 * Math.PI;
     if (this.shootCone === -1) this.shootCone = this.turnSpeed * 2;
+    else this.shootCone = this.shootCone / 180 * Math.PI;
   }
 
   tick() {
@@ -84,13 +88,13 @@ class Turret extends Container {
           const spd = (mc?.speed ?? 10) * (1 + (ef?.amount ?? 0));
           const framesToImpact = d / spd;
           const predictedOffset = this.target instanceof Entity ? this.target.predictMotion(framesToImpact || 0) : Vector.ZERO;
-          let res = turn(this.gunDirection, this.x, this.y, this.target.x + predictedOffset.x, this.target.y + predictedOffset.y, this.turnSpeed);
-          this.gunDirection = res.direction;
-          this.gunCanFire = res.left < this.shootCone;
+          turn(this.gunDirectionRad, this.x, this.y, this.target.x + predictedOffset.x, this.target.y + predictedOffset.y, this.turnSpeed);
+          this.gunDirectionRad = _turn.direction;
+          this.gunCanFire = _turn.left <= this.shootCone;
         } else {
-          let res = turn(this.gunDirection, this.x, this.y, this.target.x, this.target.y, this.turnSpeed);
-          this.gunDirection = res.direction;
-          this.gunCanFire = res.left < this.shootCone;
+          turn(this.gunDirectionRad, this.x, this.y, this.target.x, this.target.y, this.turnSpeed);
+          this.gunDirectionRad = _turn.direction;
+          this.gunCanFire = _turn.left <= this.shootCone;
         }
         // this.gunCanFire =
         //   Math.abs(

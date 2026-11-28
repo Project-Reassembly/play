@@ -253,7 +253,7 @@ try {
         }
         if (ev.data.type === "chunk") {
           const def = ev.data.def,
-            chunk = world.chunks[def.j][def.i] ?? new Chunk(),
+            chunk = world.chunk(def.i, def.j) ?? new Chunk(),
             layer = ev.data.layer ?? "tiles",
             target = ev.data.target;
 
@@ -292,7 +292,7 @@ try {
           chunk.world = world;
           chunk.i = def.i;
           chunk.j = def.j;
-          world.chunks[def.j][def.i] = chunk;
+          world.setChunk(def.i, def.j, chunk);
           // console.log(chunk, layer);
         }
         if (ev.data.type === "build") {

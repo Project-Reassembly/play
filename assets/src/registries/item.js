@@ -11,59 +11,59 @@ Registries.items.add("nothing", { hidden: true });
 Registries.items.add("scrap", {
   name: "Scrap Metal",
   marketValue: 1,
-  description: "A small piece of scrap, recovered from remains of destroyed machines.",
+  /*#cmft*/ description: "A small piece of scrap, recovered from remains of destroyed machines.",
   image: "item.scrap",
 });
 
 Registries.items.add("stone", {
   name: "Stone",
   marketValue: 0.5,
-  description: "A piece of rock.\nUsed in primitive construction.",
+  /*#cmft*/ description: "A piece of rock.\nUsed in primitive construction.",
   image: "item.stone",
 });
-Registries.items.add("sand", { name: "Sand", marketValue: 0.1, description: "A pile of sand.", image: "item.sand" });
+Registries.items.add("sand", { name: "Sand", marketValue: 0.1, /*#cmft*/ description: "A pile of sand.", image: "item.sand" });
 Registries.items.add("coal", {
   name: "Coal",
   marketValue: 0.75,
-  description: "A small chunk of coal.\nUsed as fuel in smelters, and for power generation.\nYay, pollution!",
+  /*#cmft*/ description: "A small chunk of coal.\nUsed as fuel in smelters, and for power generation.\nYay, pollution!",
   image: "item.coal",
 });
 Registries.items.add("raw-copper", {
   name: "Raw Copper (Malachite)",
   marketValue: 1,
-  description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
+  /*#cmft*/ description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
   image: "item.raw-copper",
 });
 Registries.items.add("raw-iron", {
   name: "Raw Iron (Hematite)",
   marketValue: 5,
-  description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
+  /*#cmft*/ description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
   image: "item.raw-iron",
 });
 Registries.items.add("raw-electrum", {
   name: "Natural Electrum",
   marketValue: 25,
-  description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
+  /*#cmft*/ description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
   image: "item.raw-electrum",
 });
 Registries.items.add("raw-aluminium", {
   name: "Raw Aluminium (Bauxite)",
   marketValue: 60,
-  description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
+  /*#cmft*/ description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
   image: "item.raw-aluminium",
   hidden: true,
 });
 Registries.items.add("raw-tungsten", {
   name: "Raw Tungsten (Wolframite)",
   marketValue: 50,
-  description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
+  /*#cmft*/ description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
   image: "item.raw-tungsten",
   hidden: true,
 });
 Registries.items.add("raw-titanium", {
   name: "Raw Titanium (Ilmenite)",
   marketValue: 85,
-  description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
+  /*#cmft*/ description: "A lump of unrefined ore.\nMust be smelted into ingot form to be useful.",
   image: "item.raw-titanium",
   hidden: true,
 });
@@ -71,53 +71,53 @@ Registries.items.add("raw-titanium", {
 Registries.items.add("copper-ingot", {
   name: "Copper Ingot",
   marketValue: 3,
-  description: "A material widely used in electronics.",
+  /*#cmft*/ description: "A material widely used in electronics.",
   image: "item.copper-ingot",
 });
 Registries.items.add("iron-ingot", {
   name: "Iron Ingot",
   marketValue: 12,
-  description: "Strong material, but easily oxidises and corrodes.",
+  /*#cmft*/ description: "Strong material, but easily oxidises and corrodes.",
   image: "item.iron-ingot",
 });
 Registries.items.add("electrum-ingot", {
   name: "Electrum Ingot",
   marketValue: 60,
-  description: "An alloy of expensive metals.",
+  /*#cmft*/ description: "An alloy of expensive metals.",
   image: "item.electrum-ingot",
 });
 Registries.items.add("silver-ingot", {
   name: "Silver Ingot",
   marketValue: 40,
-  description: "Reflective metal that tarnishes quickly.",
+  /*#cmft*/ description: "Reflective metal that tarnishes quickly.",
   image: "item.silver-ingot",
   hidden: true,
 });
 Registries.items.add("gold-ingot", {
   name: "Gold Ingot",
   marketValue: 75,
-  description: "A great electrical conductor, but very soft.",
+  /*#cmft*/ description: "A great electrical conductor, but very soft.",
   image: "item.gold-ingot",
   hidden: true,
 });
 Registries.items.add("aluminium-ingot", {
   name: "Aluminium Ingot",
   marketValue: 150,
-  description: "Strong and light metal.\nYes, 'Aluminium'. I will fight you.",
+  /*#cmft*/ description: "Strong and light metal.\nYes, 'Aluminium'. I will fight you.",
   image: "item.aluminium-ingot",
   hidden: true,
 });
 Registries.items.add("tungsten-ingot", {
   name: "Tungsten Ingot",
   marketValue: 125,
-  description: "Extremely dense but brittle metal.",
+  /*#cmft*/ description: "Extremely dense but brittle metal.",
   image: "item.tungsten-ingot",
   hidden: true,
 });
 Registries.items.add("titanium-ingot", {
   name: "Titanium Ingot",
   marketValue: 200,
-  description: "Strong, corrosion resistant metal.",
+  /*#cmft*/ description: "Strong, corrosion resistant metal.",
   image: "item.titanium-ingot",
   hidden: true,
 });
@@ -125,19 +125,19 @@ Registries.items.add("titanium-ingot", {
 Registries.items.add("sandstone", {
   name: "Sandstone",
   marketValue: 0.4,
-  description: "A pile of sand, compressed into a hard ball.",
+  /*#cmft*/ description: "A pile of sand, compressed into a hard ball.",
   image: "item.sandstone",
 });
 Registries.items.add("plate", {
   name: "Metal Plate",
   marketValue: 5,
-  description: "Sturdy metal plate, better than unrefined scrap.",
+  /*#cmft*/ description: "Sturdy metal plate, better than unrefined scrap.",
   image: "item.plate",
 });
 Registries.items.add("copper-wire", {
   name: "Copper Wire",
   marketValue: 0.5,
-  description: "Basic wire, used for circuitry\n and low-power energy transmission.",
+  /*#cmft*/ description: "Basic wire, used for circuitry\n and low-power energy transmission.",
   image: "item.copper-wire",
 });
 
@@ -146,7 +146,7 @@ Registries.items.add("makeshift-explosive", {
   type: "throwable",
   name: "Makeshift Explosive",
   marketValue: 5,
-  description: "A small bomb made from coal dust and scrap.\n\nThat's got to be against some convention.",
+  /*#cmft*/ description: "A small bomb made from coal dust and scrap.\n\nThat's got to be against some convention.",
   image: "item.makeshift-explosive",
   bullet: {
     lifetime: 120,
@@ -200,14 +200,14 @@ Registries.items.add("blast-knuckles", {
   type: "accessory",
   name: "Blast Knuckles",
   image: "accessory.blast-knuckles",
-  description: "#7iGet it? Like brass knuckles? But boom?#--\nUses #-bMakeshift Explosive#--s to make #=-charged punches#-- explode violently.",
+  /*#cmft*/ description: "#7iGet it? Like brass knuckles? But boom?#--\nUses #-bMakeshift Explosive#--s to make #=-charged punches#-- explode violently.",
   modifiers: [{ type: "punch", charged: "blast-punch", ammoUsed: "makeshift-explosive" }],
 });
 Registries.items.add("trading-card", {
   type: "accessory",
   name: "Trading Card",
   image: "accessory.trading-card",
-  description: "#7iIt's a card, for trading.#--\nReduces trade costs with NPCs.",
+  /*#cmft*/ description: "#7iIt's a card, for trading.#--\nReduces trade costs with NPCs.",
   modifiers: [{ type: "trade", multiplier: 0.85 }],
   hidden: true,
 });
@@ -216,7 +216,7 @@ Registries.items.add("scrap-shooter", {
   type: "weapon",
   marketValue: 40,
   name: "Scrap Shooter",
-  description: "Shoots low-damage scrap bullets quickly.\nSlightly inaccurate.",
+  /*#cmft*/ description: "Shoots low-damage scrap bullets quickly.\nSlightly inaccurate.",
   image: "weapon.scrap-shooter.item",
   range: 225,
   bullets: {
@@ -251,8 +251,8 @@ Registries.items.add("scrap-repeater", {
   marketValue: 200,
   name: "Scrap Repeater",
   corp: "scrap",
-  description: "Shoots bullets far more quickly.\nMore inaccurate.\n\nIf you shoot enough bullets, you can't miss!\n#[0xff8080]iUnique Boss Drop",
-  details:
+  /*#cmft*/ description: "Shoots bullets far more quickly.\nMore inaccurate.\n\nIf you shoot enough bullets, you can't miss!\n#[0xff8080]iUnique Boss Drop",
+  /*#cmft*/ details:
     "A Gatling-style rotary machine gun, designed to put as many holes in the target in the shortest amount of time as possible. Contains a surprisingly advanced cooling system, powered by the recoil of the gun.\nIt seems to be built for mounting into a much larger frame than your own, as if there was only ever one intended user.",
   image: "weapon.scrap-repeater.item",
   range: 250,
@@ -291,7 +291,7 @@ Registries.items.add("scrap-cannon", {
   type: "weapon",
   name: "Scrap Cannon",
   marketValue: 150,
-  description: "Hurls 3 large clumps of scrap, which break apart in the air and on impact.",
+  /*#cmft*/ description: "Hurls 3 large clumps of scrap, which break apart in the air and on impact.",
   image: "weapon.scrap-cannon.item",
   range: 200,
   bullets: {
@@ -362,7 +362,7 @@ Registries.items.add("scrap-launcher", {
   type: "weapon",
   name: "Scrap Launcher",
   marketValue: 150,
-  description: "Launches explosive rockets with very long range.",
+  /*#cmft*/ description: "Launches explosive rockets with very long range.",
   image: "weapon.scrap-launcher.item",
   range: 900,
   shootX: -5,
@@ -399,7 +399,7 @@ Registries.items.add("construction-gun", {
   type: "block-launcher",
   marketValue: 1500,
   name: "Construction Gun",
-  description:
+  /*#cmft*/ description:
     "Fires blocks to place them and deal damage.\nAlt-fire (hold #=-shift#--) to select ammo type, Main to launch.\nVolatile blocks will #c-explode#-- if unplaceable.",
   image: "weapon.construction-gun.item",
   range: -1,
@@ -436,8 +436,8 @@ Registries.items.add("iti-laser-pistol", {
   name: "Laser Pistol",
   marketValue: 250,
   corp: "iti",
-  description: "Shoots medium-range small laser beams which set enemies on fire for a short time.\n#6iStandard Issue",
-  details:
+  /*#cmft*/ description: "Shoots medium-range small laser beams which set enemies on fire for a short time.\n#6iStandard Issue",
+  /*#cmft*/ details:
     "The Laser Pistol was InfiniTech Industries' first commercial energy weapon - a type of weapon that uses no physical ammunition, instead drawing power directly from the user's onboard battery. This made it much easier to carry around, but during periods of intense power usage, they have been known to cause shutdowns.",
   image: "weapon.iti-laser-pistol.item",
   range: 300,
@@ -488,9 +488,9 @@ Registries.items.add("iti-laser-caster", {
   name: "Laser Caster",
   marketValue: 2500,
   corp: "iti",
-  description:
+  /*#cmft*/ description:
     "Fires fast-moving incendiary bolts of explosive plasma.\nBolts release smaller fragments on hit, which home in on enemies and set them on fire.",
-  details:
+  /*#cmft*/ details:
     "The Laser Caster: InfiniTech Industries' first 'big bad' weapon - a massive, fast-moving explosive bols, with additional flames whick seek their own targets. Overall, it was a massive success, but the high power use has dissuaded many users, especially those in high-combat areas.",
   image: "weapon.iti-laser-caster.item",
   range: 400,
@@ -567,8 +567,8 @@ Registries.items.add("iti-energy-repeater", {
   name: "Energy Repeater",
   marketValue: 3000,
   corp: "iti",
-  description: "Rapid-fire mind-guided laser weapon.\nShoots quickfire bursts of plasma bolts.\nAlt-fire to charge a larger explosive bolt.",
-  details:
+  /*#cmft*/ description: "Rapid-fire mind-guided laser weapon.\nShoots quickfire bursts of plasma bolts.\nAlt-fire to charge a larger explosive bolt.",
+  /*#cmft*/ details:
     "After many field reports of users struggling to deal with larger (groups of) targets, ITI added the alternate fire: a larger bolt with explosive potential.\nUnfortunately, some shot speed was lost in the process, but the power use per shot is still much lower than the Laser Caster, its main competitor in the role, so many (mostly newer) users swear by this weapon.",
   image: "weapon.iti-energy-repeater.item",
   range: 300,
@@ -662,7 +662,7 @@ Registries.items.add("peti-charged-laser-blaster", {
   name: "Charged Laser Blaster",
   marketValue: 500,
   corp: "peti",
-  description:
+  /*#cmft*/ description:
     "Mid-range laser weapon.\nCharges up and shoots a medium-damage single-target laser, along with a secondary inaccurate burst of low-damage lasers.\n#6iStandard Issue",
   image: "weapon.peti-charged-laser-blaster.item",
   range: 250,
@@ -723,7 +723,7 @@ Registries.items.add("peti-electrified-plasma-launcher", {
   name: "Electrified Plasma Launcher",
   marketValue: 1500,
   corp: "peti",
-  description:
+  /*#cmft*/ description:
     "Shoots a pair of high-energy balls which ionise the air as they travel.\nWhen the balls expire, the weapon releases a massive electrical arc through the air, which arcs between enemies that it hits.",
   image: "weapon.peti-charged-laser-blaster.item",
   range: 300,
@@ -809,7 +809,7 @@ Registries.items.add("peti-plasma-railgun", {
   name: "Plasma Railgun",
   marketValue: 25000,
   corp: "peti",
-  description: "Pierces targets with a massive bolt of red plasma.",
+  /*#cmft*/ description: "Pierces targets with a massive bolt of red plasma.",
   image: "weapon.peti-plasma-railgun.item",
   range: 1000,
   recoil: 2,
@@ -851,7 +851,7 @@ Registries.items.add("peti-plasma-railgun", {
 Registries.items.add("recycle-mounted", {
   type: "turret-item",
   name: "Recycle (Mounted)",
-  description:
+  /*#cmft*/ description:
     "An automated modified scrap shooter.\nShoots slower but further, and must be mounted to a #>>turret-controller.scrap.base#=-Scrap Turret Controller#-- (or better)",
   image: "weapon.scrap-shooter.item",
   range: 450,
@@ -890,7 +890,7 @@ Registries.items.add("scrap-artillery", {
   type: "turret-item",
   name: "240mm Artillery Emplacement Gun",
   marketValue: 770,
-  description: "Large scrap gun, to be mounted on a Turret Controller. Shoots long-range, fast-moving solid shots made of 4 material ingots.",
+  /*#cmft*/ description: "Large scrap gun, to be mounted on a Turret Controller. Shoots long-range, fast-moving solid shots made of 4 material ingots.",
   baseSize: 2,
   image: "weapon.tank-gun.item",
   shootX: 30,
@@ -994,7 +994,7 @@ Registries.items.add("scrap-artillery", {
 Registries.items.add("deathbringer-turret", {
   type: "turret-item",
   name: "Deathbringer Turret",
-  description: "#4-The end is near.\n#5iPreview Content",
+  /*#cmft*/ description: "#4-The end is near.\n#5iPreview Content",
   image: "turret.deathbringer.item",
   rarity: Item.rarity.PETI,
   range: 2000,
@@ -1036,14 +1036,14 @@ Registries.items.add("deathbringer-turret", {
 Registries.items.add("scrap-bullet", {
   name: "Scrap Bullet",
   marketValue: 0.01,
-  description: "A tiny piece of scrap, fashioned into a sharp bullet.",
+  /*#cmft*/ description: "A tiny piece of scrap, fashioned into a sharp bullet.",
   image: "item.scrap-bullet",
   stackSize: 10000,
 });
 Registries.items.add("scrap-rocket", {
   name: "Scrap Rocket",
   marketValue: 2,
-  description: "A makeshift explosive rocket.",
+  /*#cmft*/ description: "A makeshift explosive rocket.",
   image: "item.scrap-rocket",
   stackSize: 1000,
 });
@@ -1052,8 +1052,8 @@ Registries.items.add("iti-energy-cell", {
   type: "portable-battery",
   name: "Energy Cell",
   marketValue: 100,
-  description: "A kind of battery manufactured by InfiniTech Industries.\nUse in air to instantly charge yourself with the battery's energy.",
-  details:
+  /*#cmft*/ description: "A kind of battery manufactured by InfiniTech Industries.\nUse in air to instantly charge yourself with the battery's energy.",
+  /*#cmft*/ details:
     "Possibly the oldest product of InfiniTech Industries, predating the name itself - several of these still hold the inscription 'Infinity Technologies' on their back sides.\nIt's probably just a hydrogen fuel cell, yet almost every fielded construct carries at least a few of these with them, just in case.",
   image: "item.iti-energy-cell",
   recovery: 5000,

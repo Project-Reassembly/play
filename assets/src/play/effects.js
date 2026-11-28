@@ -86,35 +86,40 @@ class Explosion {
     //   }
     // }
     const rad = this.radius * sizemul;
-    this.world.blocksInSquare(Math.round(this.x / blockSize), Math.round(this.y / blockSize), Math.ceil(this.radius / blockSize)).forEach(block => {
+    const rad2 = rad * rad;
+    for (const block of this.world.blocksInSquare(
+      Math.round(this.x / blockSize),
+      Math.round(this.y / blockSize),
+      Math.ceil(this.radius / blockSize),
+    )) {
       if (block) {
-        const dist = block.pos.subXY(this.x, this.y).magnitude;
-        if (dist <= rad + blockSize * 0.5) this.hitB(block, dist, damagemul);
+        const dist2 = block.pos.subXY(this.x, this.y).magSqr;
+        if (dist2 <= rad2 + blockSize * 0.5) this.hitB(block, dist2, damagemul);
       }
-    });
-    this.world.entities.forEach(entity => {
-      const dist = entity.pos.subXY(this.x, this.y).magnitude;
-      if (entity.tangible && dist <= rad + entity.hitSize * 0.5) this.hitE(entity, dist, knockmul, damagemul);
-    });
+    }
+    for (const entity of this.world.entities) {
+      const dist2 = entity.pos.subXY(this.x, this.y).magSqr;
+      if (entity.tangible && dist2 <= rad2 + entity.hitSize * 0.5) this.hitE(entity, dist2, knockmul, damagemul);
+    }
     return this;
   }
-  /** @param {ShootableObject} thing @param {number} fromdist */
-  hit(thing, fromdist, damagemul = 1) {
+  /** @param {ShootableObject} thing @param {number} fromdistsr */
+  hit(thing, fromdistsr, damagemul = 1) {
     if (thing.team !== this.team) thing.damage(this.type, (this.amount + rnd.float(-this.spread, this.spread)) * damagemul, this.source);
   }
-  /** @param {import("../classes/entity/entity.js").Entity} thing @param {number} fromdist */
-  hitE(thing, fromdist, knockmul = 1, damagemul = 1) {
-    this.hit(thing, fromdist, damagemul);
+  /** @param {import("../classes/entity/entity.js").Entity} thing @param {number} fromdistsr */
+  hitE(thing, fromdistsr, knockmul = 1, damagemul = 1) {
+    this.hit(thing, fromdistsr, damagemul);
     if (this.status !== "none" && thing.team !== this.team) thing.applyStatus(this.status, this.statusDuration);
     const scale = knockmul * 25;
     thing.knockback(
-      clamp(((!isNaN(this.knockback) ? this.knockback : this.amount) * scale) / fromdist ** 2, 0, 128),
+      clamp(((!isNaN(this.knockback) ? this.knockback : this.amount) * scale) / fromdistsr, 0, 128),
       thing.pos.subXY(this.x, this.y).angle,
     );
   }
-  /** @param {import("../classes/block/block.js").Block} thing @param {number} fromdist */
-  hitB(thing, fromdist, damagemul = 1) {
-    this.hit(thing, fromdist, damagemul);
+  /** @param {import("../classes/block/block.js").Block} thing @param {number} fromdistsr */
+  hitB(thing, fromdistsr, damagemul = 1) {
+    this.hit(thing, fromdistsr, damagemul);
     if (thing._explode) thing.activated();
   }
 }

@@ -336,8 +336,8 @@ function updateDescrPanels(
 ) {
   if (!item) {
     c_norm.text = c_tech.text = c_ext.text = "";
-    c_name.text = "#-b       <<       Block/Item Database        >>";
-    c_desc.text = "#a-Select some content#-- to view its details!";
+    /*#cmft*/ c_name.text = "#-b       <<       Block/Item Database        >>";
+    /*#cmft*/ c_desc.text = "#a-Select some content#-- to view its details!";
     c_close.setOutlineColour(col.mono(60));
     c_close.press = null;
     c_close.interactive = false;
@@ -347,12 +347,12 @@ function updateDescrPanels(
   c_close.press = close;
   c_close.interactive = true;
 
-  c_name.text = `[#>>${image}#--] #@b${name}#--`;
+  /*#cmft*/ c_name.text = `[#>>${image}#--] #@b${name}#--`;
   c_name.rarityColour = rarity;
 
   const color = "#" + col.hex(Corporation.colorof(corp) || col.white);
   const icolor = Registries.images.tryGet(image)?.color || col.white;
-  let s = `#abStandard Details#a-\n------------------------------------------
+  let /*#cmft*/ s = `#abStandard Details#a-\n------------------------------------------
 #>>icon.database#=-Collection:${corp ? `#[${Corporation.colorof(corp)}]- ${Corporation.aliasof(corp)}` : `#-- Generic`}
 #=-Maximum Stack Size:#-- ${item.stackSize}
 #a-Average Sell Value:#-- \$${shortenedNumber(item.marketValue, 4, 4, false)}
@@ -363,7 +363,7 @@ ${corp ? `#=-Manufacturer:#-- #[${Corporation.colorof(corp)}]-${Corporation.name
   if (item instanceof PlaceableItem) {
     const block = item.getBlock();
     if (block) {
-      s += `\n#3bBlock Equivalent\n------------------------------------------\n#r-Technical Information:\n #>>icon.int#n-Type:#-- ${block.type ?? "block"} #=-(#e-${TypeRegistries.default.get(block.type ?? "block").name}#=-)\n #n-Registry Name:#-- ${item.registryName}\n\n#=-Basic Information:\n #c-${block.health ?? 100}#-- health\n`;
+      /*#cmft*/ s += `\n#3bBlock Equivalent\n------------------------------------------\n#r-Technical Information:\n #>>icon.int#n-Type:#-- ${block.type ?? "block"} #=-(#e-${TypeRegistries.default.get(block.type ?? "block").name}#=-)\n #n-Registry Name:#-- ${item.registryName}\n\n#=-Basic Information:\n #c-${block.health ?? 100}#-- health\n`;
       if (block.armour) {
         s += ` #6-${block.armour}#-- armour\n`;
         if (block.armourToughness) s += `  (#g-${block.armourToughness}#-- toughness)\n`;
@@ -373,7 +373,7 @@ ${corp ? `#=-Manufacturer:#-- #[${Corporation.colorof(corp)}]-${Corporation.name
       if (block.maxPower) {
         s += ` #e-${shortenedNumber(block.maxPower)}#-- max power\n`;
         if (block.powerDraw)
-          s += ` #e-${shortenedNumber(block.powerDraw * 60)}/s#-- power use #=-(#h-${time(block.maxPower / block.powerDraw)}#-- off-grid time#=-)\n`;
+          /*#cmft*/ s += ` #e-${shortenedNumber(block.powerDraw * 60)}/s#-- power use #=-(#h-${time(block.maxPower / block.powerDraw)}#-- off-grid time#=-)\n`;
       }
     } else s += `\n#c-Block [${item.block}] failed to load (are you missing a mod?)`;
   }
@@ -381,7 +381,7 @@ ${corp ? `#=-Manufacturer:#-- #[${Corporation.colorof(corp)}]-${Corporation.name
   c_norm.text = s;
   c_norm.rarityColour = rarity;
 
-  c_tech.text = `#rbTechnical Details#r-\n------------------------------------------
+  /*#cmft*/ c_tech.text = `#rbTechnical Details#r-\n------------------------------------------
 #>>icon.int#n-Type:#-- ${item.type ?? "item"} #=-(#e-${item.constructor.name}#=-)
 #n-Registry Name:#-- ${item.registryName}
 #=-Corporation/Team ID:${corp ? ` #>>${Corporation.iconof(corp)}#--#[${Corporation.colorof(corp)}]-${corp}` : "#=- none"}

@@ -1,6 +1,6 @@
 import { create2DArray, iterate2DArray, mapJagged2DArray } from "../../core/2D-array.js";
 import { construct } from "../../core/constructor.js";
-import { tru } from "../../core/number.js";
+import { Vector } from "../../core/number.js";
 import { Registries } from "../../core/registry.js";
 import { blockSize, chunkSize, Direction } from "../../scaling.js";
 import { GroundTile } from "../block/ground-tile.js";
@@ -46,6 +46,9 @@ class Chunk {
   }
   /**@type {World} */
   world = null;
+  static #inchunk(x, y) {
+    return x >= 0 && y >= 0 && x < chunkSize && y < chunkSize;
+  }
   /**
    * Adds a block to the chunk.
    * @param {string} block Registry name of the block
@@ -54,18 +57,14 @@ class Chunk {
    * @returns {Block?} Block added.
    */
   addBlock(block, x = 0, y = 0) {
-    if (
-      this.blocks === undefined ||
-      this.blocks[y] === undefined ||
-      this.blocks[y][x] === undefined
-    )
-      throw new Error(`Can't place block outside of chunk (at ${x}, ${y} in chunk)`);
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't place block outside of chunk (at ${x}, ${y} in chunk)`);
 
     let blockToAdd = construct(Registries.blocks.get(block), "block");
     blockToAdd.blockX = x;
     blockToAdd.blockY = y;
     blockToAdd.chunk = this;
     this.blocks[y][x] = blockToAdd;
+    blockToAdd.pos = new Vector((x + this.i * chunkSize) * blockSize, (y + this.j * chunkSize) * blockSize);
     return blockToAdd;
   }
   /**
@@ -76,7 +75,7 @@ class Chunk {
    * @param {string} [layer=Chunk.Layer.tiles] Floor layer to add the tile to.
    */
   addTile(block, x = 0, y = 0, layer = Chunk.Layer.tiles) {
-    if (this[layer][y] === undefined || this[layer][y][x] === undefined)
+    if (!Chunk.#inchunk(x, y))
       throw new Error(`Can't place tile outside of chunk (at ${x}, ${y} (not) in chunk)`);
 
     this[layer][y][x] = GroundTile.getNumericalID(block);
@@ -88,10 +87,8 @@ class Chunk {
    * @returns {Boolean} True if the block was removed, false if not.
    */
   removeBlock(x, y) {
-    if (this.blocks[y] === undefined || this.blocks[y][x] === undefined)
-      throw new Error(
-        "Can't remove block outside of chunk (at " + x + ", " + y + " (not) in chunk)",
-      );
+    if (!Chunk.#inchunk(x, y))
+      throw new Error("Can't remove block outside of chunk (at " + x + ", " + y + " (not) in chunk)");
     if (this.blocks[y][x]) {
       this.blocks[y][x] = null;
       return true;
@@ -106,8 +103,7 @@ class Chunk {
    * @returns {Boolean} True if the tile was removed, false if not.
    */
   removeTile(x, y, layer = Chunk.Layer.tiles) {
-    if (this[layer][y] === undefined || this[layer][y][x] === undefined)
-      throw new Error(`Can't remove time outside of chunk (at ${x}, ${y} in chunk)`);
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't remove tile outside of chunk (at ${x}, ${y} in chunk)`);
     if (this[layer][y][x]) {
       this[layer][y][x] = 0;
       return true;
@@ -121,11 +117,7 @@ class Chunk {
    * @returns {Block | null} The block, or null if no block is present.
    */
   getBlock(x, y) {
-    if (
-      this.blocks[y] === undefined ||
-      this.blocks[y][x] === undefined
-    )
-      throw new Error(`Can't get block outside of chunk (at ${x}, ${y} in chunk)`);
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't get block outside of chunk (at ${x}, ${y} in chunk)`);
     return this.blocks[y][x];
   } /**
    * Gets a tile from the chunk.
@@ -135,8 +127,7 @@ class Chunk {
    * @returns {string?} The tile's registry name, or null if no block is present.
    */
   getTile(x, y, layer = Chunk.Layer.tiles) {
-    if (this[layer][y] === undefined || this[layer][y][x] === undefined)
-      throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
     return GroundTile.getNameFromID(this[layer][y][x]);
   } /**
    * Gets a tile ID from the chunk.
@@ -146,10 +137,9 @@ class Chunk {
    * @returns {number} The tile's numerical ID, or 0 if no block is present.
    */
   getTileID(x, y, layer = Chunk.Layer.tiles) {
-    if (this[layer][y] === undefined || this[layer][y][x] === undefined)
-      throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
     return this[layer][y][x];
-  }/**
+  } /**
    * Gets the tile from the highest occupied layer at a position in the chunk.\
    * For example, if both an ore and a tile are present, then the ore is chosen.
    * @param {number} x X position offset from the chunk
@@ -157,10 +147,9 @@ class Chunk {
    * @returns {string?} The tile's registry name, or null if no block is present.
    */
   getHighestTile(x, y) {
-    if (this.tiles[y] === undefined || this.tiles[y][x] === undefined)
-      throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
     return GroundTile.getNameFromID(this.ores[y][x] ?? this.tiles[y][x]);
-  }/**
+  } /**
    * Gets the tile from the highest occupied layer at a position in the chunk.\
    * For example, if both an ore and a tile are present, then the ore is chosen.
    * @param {number} x X position offset from the chunk
@@ -168,66 +157,42 @@ class Chunk {
    * @returns {number} The tile's numerical ID, or null if no block is present.
    */
   getHighestTileID(x, y) {
-    if (this.tiles[y] === undefined || this.tiles[y][x] === undefined)
-      throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
-    return (this.ores[y][x] ?? this.tiles[y][x]);
-  }
-  randomTick() {
-    iterate2DArray(
-      this.tiles,
-      (tile, y, x) => tile && tru(World.randomTick) && GroundTile.randomTick(tile, x, y),
-    );
-    iterate2DArray(
-      this.ores,
-      (tile, y, x) => tile && tru(World.randomTick) && GroundTile.randomTick(tile, x, y),
-    );
-    // iterate2DArray(this.floor, (floor) => floor && tru(World.randomTick) && floor.tick());
+    if (!Chunk.#inchunk(x, y)) throw new Error(`Can't get tile outside of chunk (at ${x}, ${y} in chunk)`);
+    return this.ores[y][x] ?? this.tiles[y][x];
   }
   tick() {
-    iterate2DArray(this.blocks, (block) => block && !block.disabled && block.tick());
+    iterate2DArray(this.blocks, block => block && !block.disabled && block.tick());
   }
   drawTiles() {
     // translate(blockSize / 2, blockSize / 2);
     iterate2DArray(
       this.tiles,
-      (tile, y, x) =>
-        tile &&
-        GroundTile.draw(
-          tile,
-          (x + this.i * chunkSize) * blockSize,
-          (y + this.j * chunkSize) * blockSize,
-        ),
+      (tile, y, x) => tile && GroundTile.draw(tile, (x + this.i * chunkSize) * blockSize, (y + this.j * chunkSize) * blockSize),
     );
   }
   drawOres() {
     // translate(blockSize / 2, blockSize / 2);
     iterate2DArray(
       this.ores,
-      (tile, y, x) =>
-        tile &&
-        GroundTile.draw(
-          tile,
-          (x + this.i * chunkSize) * blockSize,
-          (y + this.j * chunkSize) * blockSize,
-        ),
+      (tile, y, x) => tile && GroundTile.draw(tile, (x + this.i * chunkSize) * blockSize, (y + this.j * chunkSize) * blockSize),
     );
   }
   drawBlocksOnly() {
     // translate(blockSize / 2, blockSize / 2);
-    iterate2DArray(this.blocks, (block) => block && block.draw());
+    iterate2DArray(this.blocks, block => block && block.draw());
   }
   postDrawBlocksOnly() {
     // translate(blockSize / 2, blockSize / 2);
-    iterate2DArray(this.blocks, (block) => block && block.postDraw());
+    iterate2DArray(this.blocks, block => block && block.postDraw());
   }
   postDraw2BlocksOnly() {
     // translate(blockSize / 2, blockSize / 2);
-    iterate2DArray(this.blocks, (block) => block?.postDraw2 && block.postDraw2());
+    iterate2DArray(this.blocks, block => block?.postDraw2 && block.postDraw2());
   }
   /**@returns {SerialisedChunk} */
   serialise() {
     return {
-      blocks: mapJagged2DArray(this.blocks, (y) => (y ? y.serialise() : null)),
+      blocks: mapJagged2DArray(this.blocks, y => (y ? y.serialise() : null)),
       tiles: mapJagged2DArray(this.tiles, t => GroundTile.getNameFromID(t)),
       ores: mapJagged2DArray(this.ores, t => GroundTile.getNameFromID(t)),
       i: this.i,
@@ -242,7 +207,7 @@ class Chunk {
     for (let y = 0; y < chunkSize; y++) {
       for (let x = 0; x < chunkSize; x++) {
         let sblock = created.blocks[y][x];
-        let sfloor = (created.ores ?? mapJagged2DArray(created.floors, (s,r,c) => s?.block ))[y][x];
+        let sfloor = (created.ores ?? mapJagged2DArray(created.floors, s => s?.block))[y][x];
         let stile = created.tiles[y][x];
         //Floor, Tile
         if (stile) chunk.addTile(stile, x, y);
@@ -263,9 +228,7 @@ class Chunk {
   }
 
   print() {
-    iterate2DArray(this.tiles, (t, y, x) =>
-      console.log(`${t}: ${x},${y} -> ${x + this.i * chunkSize},${y + this.j * chunkSize}\n  `),
-    );
+    iterate2DArray(this.tiles, (t, y, x) => console.log(`${t}: ${x},${y} -> ${x + this.i * chunkSize},${y + this.j * chunkSize}\n  `));
   }
 }
 

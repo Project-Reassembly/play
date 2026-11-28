@@ -18,20 +18,18 @@ export class WorldEvent extends Integrate.RegisteredItem {
   /**@type {WorldEventAction[]} */
   #actions = [];
   init() {
-    const comps = [...this.components].map((x) =>
-      constructFromRegistry(x, TypeRegistries.worldevent, "condition.never"),
-    );
-    this.#conditions = comps.filter((c) => c instanceof WorldEventCondition);
-    this.#actions = comps.filter((c) => c instanceof WorldEventAction);
+    const comps = [...this.components].map(x => constructFromRegistry(x, TypeRegistries.worldevent, "condition.never"));
+    this.#conditions = comps.filter(c => c instanceof WorldEventCondition);
+    this.#actions = comps.filter(c => c instanceof WorldEventAction);
     this.components.splice(0);
-    delete this.components;
+    this.components = undefined;
   }
   /** @param {World} world */
   tick(world) {
-    if (!this.#happened && this.#conditions.every((x) => x.isMet(world))) {
+    if (!this.#happened && this.#conditions.every(x => x.isMet(world))) {
       console.log(`Firing event ${this.name}`);
       this.#happened = true;
-      this.#actions.forEach((x) => x.execute(world));
+      this.#actions.forEach(x => x.execute(world));
     }
   }
   disable() {

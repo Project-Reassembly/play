@@ -69,7 +69,7 @@ class Entity extends ShootableObject {
 
   //Status effects
   /** @type {AttributeMap} */
-  attributes = new AttributeMap({ "speed": 5, "turnSpeed": 10, "health": 1, "resistances": 1, "fire-rate": 1 });
+  attributes = new AttributeMap({ "speed": 5, "turnSpeed": 0.09, "health": 1, "resistances": 1, "fire-rate": 1 });
 
   statuses = {};
 
@@ -109,8 +109,8 @@ class Entity extends ShootableObject {
     }
 
     if (this.ai) this.ai = constructFromType(this.ai, AI);
-    delete this.description;
-    delete this.details;
+    this.description = undefined;
+    this.details = undefined;
   }
 
   moveTowards(x, y, rotate = true) {

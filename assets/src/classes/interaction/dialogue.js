@@ -8,16 +8,16 @@ import { debug } from "../../play/debug.js";
 import { game } from "../../play/game.js";
 import { pointInRectC } from "../physical.js";
 import {
-    action,
-    AddFlagAction,
-    AddGlobalFlagAction,
-    ChangeRelationAction,
-    DialogueAction,
-    PlaceholderTextDialogueAction,
-    PromoteToBestFriendAction,
-    PromoteToMortalEnemyAction,
-    RemoveFlagAction,
-    RemoveGlobalFlagAction,
+  action,
+  AddFlagAction,
+  AddGlobalFlagAction,
+  ChangeRelationAction,
+  DialogueAction,
+  PlaceholderTextDialogueAction,
+  PromoteToBestFriendAction,
+  PromoteToMortalEnemyAction,
+  RemoveFlagAction,
+  RemoveGlobalFlagAction,
 } from "./actions.js";
 import { InteractableEntity } from "./interactable-entity.js";
 import { RelationManager } from "./relations.js";
@@ -51,9 +51,9 @@ class DialogueOption {
 
     // expand shorthand
     this.#actions = this.actions.map(action).filter((x) => x instanceof DialogueAction);
-    delete this.actions;
+    this.actions = undefined;
     this.#drawer = CMFT.drawer(this.text, 25, 20);
-    delete this.text;
+    this.text = undefined;
   }
   recreateTooltip(manager) {
     // relation change indicator
@@ -186,8 +186,8 @@ export class DialogueManager {
         flags.filter((x) => x && x.startsWith("!")).map((f) => f.substring(1)),
       );
     });
-    delete this.fragments;
-    delete this.conversations;
+    this.fragments = undefined;
+    this.conversations = undefined;
   }
   /** @param {DialogueOption[]} opts  */
   initOptionArray(opts, conv) {

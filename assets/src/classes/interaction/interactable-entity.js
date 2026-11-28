@@ -8,16 +8,16 @@ import { DialogueManager } from "./dialogue.js";
 import { ReactionManager } from "./reactions.js";
 import { TradeInfo, TradingManager } from "./trading.js";
 import {
-    DamageTakenTrigger,
-    DeathTrigger,
-    HealedTrigger,
-    HealthPercentTrigger,
-    HitByBulletTrigger,
-    KillTrigger,
-    ReactionTrigger,
-    ShieldBrokenTrigger,
-    StatusAppliedTrigger,
-    TargetDiedTrigger,
+  DamageTakenTrigger,
+  DeathTrigger,
+  HealedTrigger,
+  HealthPercentTrigger,
+  HitByBulletTrigger,
+  KillTrigger,
+  ReactionTrigger,
+  ShieldBrokenTrigger,
+  StatusAppliedTrigger,
+  TargetDiedTrigger,
 } from "./triggers.js";
 
 /**
@@ -68,10 +68,7 @@ export class InteractableEntity extends EquippedEntity {
         r.reset();
       }
     }
-    delete this.dialogue;
-    delete this.trades;
-    delete this.reactions;
-    delete this.tradeCostX;
+    this.dialogue = this.trades = this.reactions = this.tradeCostX = undefined;
   }
   get playerRelation() {
     return game.player.relations.getRelation(this.registryName);

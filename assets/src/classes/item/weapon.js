@@ -214,10 +214,10 @@ class Weapon extends Equippable {
  */
 export function infoOfShootPattern(shoot, bullets, usage = 1, powerUse = 0) {
   const count = shoot.pattern.amount * shoot.pattern.burst;
-  let s = `  #[0x00ffac]-${roundNum((60 / (shoot.reload + shoot.charge)) * count, 2)}#-- shots/s\n`;
+  let s = /*#cmft*/ `  #[0x00ffac]-${roundNum((60 / (shoot.reload + shoot.charge)) * count, 2)}#-- shots/s\n`;
   if (shoot.pattern.spacing || shoot.pattern.spread)
-    s += `  #[0x00ffac]-${roundNum(shoot.pattern.spacing * shoot.pattern.amount + shoot.pattern.spread, 2)}°#-- inaccuracy\n`;
-  if (shoot.charge) s += `  #[0x00ffac]-${time(shoot.charge)}s#-- charge-up\n`;
+    s += /*#cmft*/ `  #[0x00ffac]-${roundNum(shoot.pattern.spacing * shoot.pattern.amount + shoot.pattern.spread, 2)}°#-- inaccuracy\n`;
+  if (shoot.charge) s += /*#cmft*/ `  #[0x00ffac]-${time(shoot.charge)}s#-- charge-up\n`;
 
   for (const ammo in bullets.ammos) {
     const i = Registries.items.tryGet(ammo);

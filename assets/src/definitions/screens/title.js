@@ -39,7 +39,7 @@ createCMFTComponent(
   750,
   "none",
   null,
-  `                        #@bWelcome!#@-
+  /*#cmft*/ `                        #@bWelcome!#@-
 ========================================================
 #--If this is your first time playing, check out the 
 #@-controls menu#-- on the right --------------------------->#--
@@ -63,7 +63,7 @@ createCMFTComponent(
   750,
   "none",
   null,
-  `#@-======================= #@bControls#@- =======================
+  /*#cmft*/ `#@-======================= #@bControls#@- =======================
 #@bGeneral#@-
 --------------------------------------------------------
 #a-W/A/S/D#--        Move up/left/down/right
@@ -115,7 +115,7 @@ createCMFTComponent(
   750,
   "none",
   null,
-  `#@-==================== #@bStartup Guide#@- =====================
+  /*#cmft*/ `#@-==================== #@bStartup Guide#@- =====================
 #@bFighting and Weapons#@-
 --------------------------------------------------------#--
 To survive long enough to build a factory, you'll need to #@-fight back#--. Press #a-[B]#-- or #a-[Down Arrow]#-- to enter #@-Fight Mode#--, then press #d-either mouse button#-- to shoot. 

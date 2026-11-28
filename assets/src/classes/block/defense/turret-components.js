@@ -1,7 +1,7 @@
 import { col } from "../../../core/color.js";
 import { construct, constructFromType } from "../../../core/constructor.js";
 import * as MLF1 from "../../../core/mlf1.js";
-import { roundNum, turn, Vector } from "../../../core/number.js";
+import { _turn, roundNum, turn, Vector } from "../../../core/number.js";
 import { Registries } from "../../../core/registry.js";
 import { drawImg, rotatedImg } from "../../../core/ui.js";
 import { debug } from "../../../play/debug.js";
@@ -21,6 +21,7 @@ import { Timer } from "../../timer.js";
 import { Container } from "../container.js";
 /**Turret base structural component. Connects visually to diagonally adjacent blocks. */
 export class TurretBase extends Container {
+  health = 350;
   inventorySize = 0;
   selectable = false;
   connectorImage = "error";
@@ -98,10 +99,10 @@ export class TurretBase extends Container {
 export class TurretController extends TurretBase {
   maxSize = 2;
   gunCanFire = false;
-  gunDirection = 0;
-  get gunDirectionRad() {
-    return (this.gunDirection / 180) * Math.PI;
+  get gunDirection() {
+    return (this.gunDirectionRad * 180) / Math.PI;
   }
+  gunDirectionRad = 0;
   //defaults
   turnSpeed = 5;
   shootCone = -1;
@@ -133,7 +134,6 @@ export class TurretController extends TurretBase {
   init() {
     super.init();
     this.turretinv = new Inventory(1, this.turretinv);
-    if (this.shootCone === -1) this.shootCone = this.turnSpeed * 2;
   }
   postDraw2() {
     if (debug.ai) this._debugAI();
@@ -168,27 +168,27 @@ export class TurretController extends TurretBase {
             this.target instanceof Entity ?
               this.target.predictMotion(framesToImpact || 0)
             : Vector.ZERO;
-          let res = turn(
-            this.gunDirection,
+          turn(
+            this.gunDirectionRad,
             this.x,
             this.y,
             this.target.x + predictedOffset.x,
             this.target.y + predictedOffset.y,
             this.gunTurnSpeed ?? this.turnSpeed,
           );
-          this.gunDirection = res.direction;
-          this.gunCanFire = res.left < this.gunShootCone ?? this.shootCone;
+          this.gunDirectionRad = _turn.direction;
+          this.gunCanFire = _turn.left < this.gunShootCone ?? this.shootCone;
         } else {
-          let res = turn(
-            this.gunDirection,
+          turn(
+            this.gunDirectionRad,
             this.x,
             this.y,
             this.target.x,
             this.target.y,
             this.gunTurnSpeed ?? this.turnSpeed,
           );
-          this.gunDirection = res.direction;
-          this.gunCanFire = res.left < this.gunShootCone ?? this.shootCone;
+          this.gunDirectionRad = _turn.direction;
+          this.gunCanFire = _turn.left < this.gunShootCone ?? this.shootCone;
         }
         // Math.abs(this.gunDirection - target.pos.sub(this.pos).angle) <
         // (this.gunShootCone ?? this.shootCone);
@@ -447,6 +447,10 @@ export class TurretItem extends Item {
     this.component = construct(this.component, "component");
     this.shoot = constructFromType(this.shoot, WeaponShootConfiguration);
     this.bullets = constructFromType(this.bullets, WeaponBulletConfiguration);
+    // make turnspeed and cone radians
+    this.turnSpeed = this.turnSpeed / 180 * Math.PI;
+    if (this.shootCone === -1) this.shootCone = this.turnSpeed * 2;
+    else this.shootCone = this.shootCone / 180 * Math.PI;
   }
 
   /**@param {TurretController} turret  */

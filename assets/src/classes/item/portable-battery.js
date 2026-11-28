@@ -31,6 +31,6 @@ export class PortableBattery extends Item {
     }
   }
   createExtendedDetails() {
-    return `#=-Power Recovery:\n  #--(Up to) #e-${shortenedNumber(this.recovery)}#-- power recovery${this.minRec ? `\n  #--Requires at least #e-${shortenedNumber(this.minRec)}#-- remaining capacity` : "\n  #e-Always usable"}`;
+    return /*#cmft*/ `#=-Power Recovery:\n  #--(Up to) #e-${shortenedNumber(this.recovery)}#-- power recovery${this.minRec ? `\n  #--Requires at least #e-${shortenedNumber(this.minRec)}#-- remaining capacity` : "\n  #e-Always usable"}`;
   }
 }

@@ -1,4 +1,3 @@
-import { constructFromType } from "../../core/constructor.js";
 
 export class Attribute {
   #value = 1;
@@ -19,7 +18,8 @@ export class Attribute {
   get(){
     return this.#value;
   }
-  base(){
+  /** @readonly */
+  get base(){
     return this.#baseValue;
   }
   set(_){

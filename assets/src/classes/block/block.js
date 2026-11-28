@@ -1,5 +1,4 @@
 import { col } from "../../core/color.js";
-import { Vector } from "../../core/number.js";
 import { Registries } from "../../core/registry.js";
 import { drawImg, ui } from "../../core/ui.js";
 import { createDestructionExplosion } from "../../play/effects.js";
@@ -61,13 +60,14 @@ class Block extends ShootableObject {
   tileSize = 1;
   init() {
     super.init();
-    delete this.x;
-    delete this.y;
-    delete this.pos;
+    this.pos = undefined;
   }
   draw() {
     drawImg(this.image, this.x, this.y, this.tileSize * blockSize, this.tileSize * blockSize);
     super.draw();
+  }
+  tick() {
+    super.tick();
   }
   steppedOnBy(entity) {}
   /**
@@ -108,12 +108,7 @@ class Block extends ShootableObject {
   place(type = PlaceType.create) {
     return true;
   }
-  drawTooltip(
-    x,
-    y,
-    outlineColour = col.from(50, 50, 50),
-    backgroundColour = col.from(95, 100, 100, 160),
-  ) {
+  drawTooltip(x, y, outlineColour = col.from(50, 50, 50), backgroundColour = col.from(95, 100, 100, 160)) {
     return true;
   }
   highlight(emphasised = false) {
@@ -142,15 +137,6 @@ class Block extends ShootableObject {
     return false;
   }
 
-  get x() {
-    return (this.blockX + this.chunk.i * chunkSize) * blockSize;
-  }
-  get y() {
-    return (this.blockY + this.chunk.j * chunkSize) * blockSize;
-  }
-  get pos() {
-    return new Vector(this.x, this.y);
-  }
   get gridX() {
     return this.blockX + this.chunk.i * chunkSize;
   }
@@ -171,13 +157,7 @@ class Block extends ShootableObject {
   }
   /**@returns {SerialisedBlock} */
   serialise() {
-    return {
-      block: this.registryName,
-      direction: Direction.toEnum(this.direction),
-      health: this.health,
-      team: this.team,
-      power: this.power,
-    };
+    return { block: this.registryName, direction: Direction.toEnum(this.direction), health: this.health, team: this.team, power: this.power };
   }
   /**
    * @param {Block} deserialised
@@ -193,6 +173,20 @@ class Block extends ShootableObject {
     return 0;
   }
   createExtendedDetails() {}
+  
+  drawShield() {
+    push();
+    const frac = this.shield / this._lastMaxShield;
+    if (this.useYellowShield) {
+      fill(255, 255, 100, frac * 150);
+      stroke(255, 255, 100, frac * 255);
+    } else {
+      stroke(0, 255, 255, frac * 255);
+      fill(0, 255, 255, frac * 150);
+    }
+    rect(this.x, this.y, blockSize * 1.5, blockSize * 1.5);
+    pop();
+  }
 }
 /** Stores values to describe how blocks are broken.
  * @enum
@@ -224,17 +218,8 @@ const PlaceType = {
 };
 /**@param {Unconstructed<Block>} blockprops @param {Unconstructed<Item>} itemprops @param {string} displayname @param {string} image @param {string} regname */
 function createLinkedBlockAndItem(regname, displayname, image, blockprops, itemprops) {
-  Registries.blocks.add(
-    regname,
-    Object.assign({ name: displayname, image: image, dropItem: regname }, blockprops),
-  );
-  Registries.items.add(
-    regname,
-    Object.assign(
-      { type: "placeable", name: displayname, block: regname, image: image },
-      itemprops,
-    ),
-  );
+  Registries.blocks.add(regname, Object.assign({ name: displayname, image: image, dropItem: regname }, blockprops));
+  Registries.items.add(regname, Object.assign({ type: "placeable", name: displayname, block: regname, image: image }, itemprops));
 }
 function drawHighlight(emphasised, drawfn) {
   push();

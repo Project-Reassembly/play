@@ -19,7 +19,7 @@ export class HasComponents {
       const type = TypeRegistries.bullet.get(v.type ?? "null");
       this.add(type, v);
     });
-    delete this.components;
+    this.components = undefined;
   }
   /** Returns an iterator of all constructed components. */
   *all() {

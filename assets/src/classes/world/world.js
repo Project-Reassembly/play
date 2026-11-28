@@ -112,9 +112,7 @@ class World {
   }
   addEvents() {
     this.events = {};
-    Registries.events.forEach(
-      (i, n) => (this.events[n] = assign(constructFromType(i, WorldEvent), { name: n })),
-    );
+    Registries.events.forEach((i, n) => (this.events[n] = assign(constructFromType(i, WorldEvent), { name: n })));
   }
   tickAll() {
     this.#actualTick();
@@ -128,35 +126,21 @@ class World {
   }
   #actualTick() {
     if (this.impactParticles.length > 0) {
-      this.impactParticles.forEach((p) => p.step(1));
+      this.impactParticles.forEach(p => p.step(1));
       return;
     }
     this.resetRenderer();
     this.toTick = this.getRenderedChunks(World.simulationDistance);
     //Tick *everything*
-    this.physobjs.forEach((p) => p.tick());
-    this.spaceParticles.forEach((p) => p.step(1));
-    this.floorParticles.forEach((p) => p.step(1));
-    this.bullets.forEach((b) => b.tick());
-    this.particles.forEach((p) => p.step(1));
-    this.items.forEach(
-      (i) =>
-        World.isInRenderDistance(i, 1, World.simulationDistance * chunkSize * blockSize, 0, 0, 1) &&
-        i.tick(),
-    );
-    this.entities.forEach(
-      (entity) =>
-        World.isInRenderDistance(
-          entity,
-          1,
-          World.simulationDistance * chunkSize * blockSize,
-          0,
-          0,
-          1,
-        ) && entity.tick(),
-    );
+    this.physobjs.forEach(p => p.tick());
+    this.spaceParticles.forEach(p => p.step(1));
+    this.floorParticles.forEach(p => p.step(1));
+    this.bullets.forEach(b => b.tick());
+    this.particles.forEach(p => p.step(1));
+    this.items.forEach(i => World.isInRenderDistance(i, 1, World.simulationDistance * chunkSize * blockSize, 0, 0, 1) && i.tick());
+    this.entities.forEach(entity => World.isInRenderDistance(entity, 1, World.simulationDistance * chunkSize * blockSize, 0, 0, 1) && entity.tick());
     //Only tick simulated chunks
-    this.toTick.forEach((chunk) => {
+    this.toTick.forEach(chunk => {
       chunk.tick();
       //if (tru(World.randomTick)) chunk.randomTick();
     });
@@ -242,36 +226,31 @@ class World {
     let chunks = [];
     iterate2DArray(
       this.chunks,
-      (chunk) =>
-        chunk &&
-        World.isInRenderDistance(chunk, chunkSize * blockSize, 0.5 + padding, 0.5, 0.5, zoom) &&
-        chunks.push(chunk),
+      chunk => chunk && World.isInRenderDistance(chunk, chunkSize * blockSize, 0.5 + padding, 0.5, 0.5, zoom) && chunks.push(chunk),
     );
     return chunks;
   }
   drawAll() {
-    this.toRender.forEach((chunk) => chunk.drawTiles());
-    this.toRender.forEach((chunk) => chunk.drawOres());
+    this.toRender.forEach(chunk => chunk.drawTiles());
+    this.toRender.forEach(chunk => chunk.drawOres());
     this.drawSpace();
     for (let particle of this.floorParticles) {
       if (!World.isInRenderDistance(particle, 1, 0, 0, 0, ui.camera.zoom)) continue;
       particle.draw();
     }
-    this.toRender.forEach((chunk) => chunk.drawBlocksOnly());
+    this.toRender.forEach(chunk => chunk.drawBlocksOnly());
     for (let item of this.items) {
       if (!item.visible || !World.isInRenderDistance(item, 1, 0, 0, 0, ui.camera.zoom)) continue;
       item.draw();
     }
-    this.toRender.forEach((chunk) => chunk.postDrawBlocksOnly());
+    this.toRender.forEach(chunk => chunk.postDrawBlocksOnly());
     for (let entity of this.entities) {
-      if (!entity.visible || !World.isInRenderDistance(entity, 1, 0, 0, 0, ui.camera.zoom))
-        continue;
+      if (!entity.visible || !World.isInRenderDistance(entity, 1, 0, 0, 0, ui.camera.zoom)) continue;
       entity.draw();
     }
-    this.toRender.forEach((chunk) => chunk.postDraw2BlocksOnly());
+    this.toRender.forEach(chunk => chunk.postDraw2BlocksOnly());
     for (let entity of this.entities) {
-      if (!entity.visible || !World.isInRenderDistance(entity, 1, 0, 0, 0, ui.camera.zoom))
-        continue;
+      if (!entity.visible || !World.isInRenderDistance(entity, 1, 0, 0, 0, ui.camera.zoom)) continue;
       entity.postDraw();
     }
     for (let bullet of this.bullets) {
@@ -292,7 +271,7 @@ class World {
       rectMode(CORNER);
       noFill();
       col.stroke(col.yellow);
-      this.toRender.forEach((chunk) => {
+      this.toRender.forEach(chunk => {
         for (let i = 0; i < chunkSize / REGION_SIZE; i++)
           for (let j = 0; j < chunkSize / REGION_SIZE; j++) {
             rect(
@@ -331,13 +310,8 @@ class World {
       rectMode(CORNER);
       noFill();
       col.stroke(col.red);
-      this.toRender.forEach((chunk) => {
-        rect(
-          (chunk.i * chunkSize - 0.5) * blockSize,
-          (chunk.y * chunkSize - 0.5) * blockSize,
-          chunkSize * blockSize,
-          chunkSize * blockSize,
-        );
+      this.toRender.forEach(chunk => {
+        rect((chunk.i * chunkSize - 0.5) * blockSize, (chunk.y * chunkSize - 0.5) * blockSize, chunkSize * blockSize, chunkSize * blockSize);
       });
       pop();
     }
@@ -352,18 +326,13 @@ class World {
   static isInRenderDistance(thing, posScale = 1, padding = 0, xoffset = 0, yoffset = 0, zoom = 1) {
     zoom *= contentScale;
     if (thing.size) padding += thing.size;
-    else if (thing.sizeX && thing.sizeY) padding += Math.max(thing.sizeX, thing.sizeY);
-    if (thing.hitSize) padding += thing.hitSize;
+    else if (thing.hitSize) padding += thing.hitSize;
     else if (thing.width && thing.height) padding += Math.max(thing.width, thing.height);
 
-    if ((thing.x + xoffset) * posScale < ui.camera.x - (width / zoom) * 0.5 - padding * posScale)
-      return false;
-    if ((thing.x + xoffset) * posScale > ui.camera.x + (width / zoom) * 0.5 + padding * posScale)
-      return false;
-    if ((thing.y + yoffset) * posScale < ui.camera.y - (height / zoom) * 0.5 - padding * posScale)
-      return false;
-    if ((thing.y + yoffset) * posScale > ui.camera.y + (height / zoom) * 0.5 + padding * posScale)
-      return false;
+    if ((thing.x + xoffset) * posScale < ui.camera.x - (width / zoom) * 0.5 - padding * posScale) return false;
+    if ((thing.x + xoffset) * posScale > ui.camera.x + (width / zoom) * 0.5 + padding * posScale) return false;
+    if ((thing.y + yoffset) * posScale < ui.camera.y - (height / zoom) * 0.5 - padding * posScale) return false;
+    if ((thing.y + yoffset) * posScale > ui.camera.y + (height / zoom) * 0.5 + padding * posScale) return false;
     return true;
   }
   prepareForGeneration() {
@@ -381,12 +350,15 @@ class World {
     if (!chunk) return false;
     return chunk.getBlock(bx, by) === null;
   }
-  chunk(x, y) {
+  setChunk(i, j, chnk) {
     if (!this.chunks) throw new Error("The world has not been generated!");
-    let cr = this.chunks[y];
-    let chunk = cr ? cr[x] : null;
-    if (!chunk) throw new Error(`There is no chunk at (chunk) x:${x}, y:${y}`);
+    let cr = this.chunks[j];
+    if (cr) cr[i] = chnk;
     return chunk;
+  }
+  chunk(i, j) {
+    if (!this.chunks) throw new Error("The world has not been generated!");
+    return this.chunks[j]?.[i];
   }
   chunkI(idx) {
     if (!this.chunks) throw new Error("The world has not been generated!");
@@ -396,10 +368,7 @@ class World {
     if (!this.chunks) throw new Error("The world has not been generated!");
     let cx = Math.floor(x / chunkSize);
     let cy = Math.floor(y / chunkSize);
-    let cr = this.chunks[cy];
-    let chunk = cr ? cr[cx] : null;
-    if (!chunk) throw new Error(`There is no chunk at (chunk) x:${cx}, y:${cy}`);
-    return chunk;
+    return this.chunks[cy]?.[cx];
   }
   placeAt(block, x, y) {
     if (!this.chunks) throw new Error("The world has not been generated!");
@@ -407,8 +376,7 @@ class World {
       bx = x % chunkSize;
     let cy = Math.floor(y / chunkSize),
       by = y % chunkSize;
-    let cr = this.chunks[cy];
-    let chunk = cr ? cr[cx] : null;
+    let chunk = this.chunks[cy]?.[cx];
     if (!chunk) throw new Error(`There is no chunk at (chunk) x:${cx}, y:${cy}`);
     const bl = chunk.addBlock(block, bx, by);
     if (bl && bl.value()) this.evaluator.requestChunkUpdate(cx, cy);
@@ -420,8 +388,7 @@ class World {
       bx = x % chunkSize;
     let cy = Math.floor(y / chunkSize),
       by = y % chunkSize;
-    let cr = this.chunks[cy];
-    let chunk = cr ? cr[cx] : null;
+    let chunk = this.chunks[cy]?.[cx];
     if (!chunk) throw new Error(`There is no chunk at (chunk) x:${cx}, y:${cy}`);
     return chunk.addTile(block, bx, by, "ores");
   }
@@ -431,7 +398,7 @@ class World {
       bx = x % chunkSize;
     let cy = Math.floor(y / chunkSize),
       by = y % chunkSize;
-    let chunk = this.chunks[cy][cx];
+    let chunk = this.chunks[cy]?.[cx];
     if (!chunk) throw new Error(`There is no chunk at (chunk) x:${cx}, y:${cy}`);
     let broken = chunk.getBlock(bx, by);
     chunk.removeBlock(bx, by);
@@ -445,9 +412,7 @@ class World {
       bx = x % chunkSize;
     let cy = Math.floor(y / chunkSize),
       by = y % chunkSize;
-    let cr = this.chunks[cy];
-    if (!cr) return;
-    let chunk = cr[cx];
+    let chunk = this.chunks[cy]?.[cx];
     if (!chunk) return;
     let block = chunk.getBlock(bx, by);
     return block;
@@ -459,9 +424,7 @@ class World {
         bx = x % chunkSize;
       let cy = Math.floor(y / chunkSize),
         by = y % chunkSize;
-      let cr = this.chunks[cy];
-      if (!cr) return 0;
-      let chunk = cr[cx];
+      let chunk = this.chunks[cy]?.[cx];
       if (!chunk) return 0;
       let block = chunk.getHighestTileID(bx, by);
       return block;
@@ -477,9 +440,7 @@ class World {
         bx = x % chunkSize;
       let cy = Math.floor(y / chunkSize),
         by = y % chunkSize;
-      let cr = this.chunks[cy];
-      if (!cr) return;
-      let chunk = cr[cx];
+      let chunk = this.chunks[cy]?.[cx];
       if (!chunk) return;
       let block = chunk.getHighestTile(bx, by);
       return block;
@@ -559,13 +520,13 @@ class World {
   /**@returns {SerialisedWorld} */
   serialise() {
     return {
-      chunks: this.chunks.map((x) => x.map((y) => y.serialise())),
-      entities: this.entities.map((x) => x.serialise()),
-      items: this.items.map((x) => x.serialise()),
+      chunks: this.chunks.map(x => x.map(y => y.serialise())),
+      entities: this.entities.map(x => x.serialise()),
+      items: this.items.map(x => x.serialise()),
       seed: this.seed,
       events: Object.entries(this.events)
-        .filter((x) => x[1].disabled)
-        .map((x) => x[0]), //this.events.map((x) => ({ duration: x.time, name: x.name, full: x.full })),
+        .filter(x => x[1].disabled)
+        .map(x => x[0]), //this.events.map((x) => ({ duration: x.time, name: x.name, full: x.full })),
       age: this.age,
     };
   }
@@ -580,9 +541,9 @@ class World {
         if (created.events.includes(key)) v.disable();
       }
     // Object.values(wrold.events).forEach((v, i, a) => {});
-    wrold.chunks = created.chunks?.map((x) => x.map((y) => Chunk.deserialise(y))) ?? [[]];
+    wrold.chunks = created.chunks?.map(x => x.map(y => Chunk.deserialise(y))) ?? [[]];
     created.entities ??= [];
-    created.entities.forEach((entity) => {
+    created.entities.forEach(entity => {
       if (entity["-"]) {
         console.warn("Deprecated item format detected - re-save your game as soon as possible!");
         DroppedItemStack.create(ItemStack.deserialise(entity.item), wrold, i.x, i.y, 0, 0);
@@ -595,12 +556,10 @@ class World {
       }
     });
     created.items ??= [];
-    created.items.forEach((i) =>
-      DroppedItemStack.create(ItemStack.deserialise(i.stack), wrold, i.x, i.y, 0, 0),
-    );
-    iterate2DArray(wrold.chunks, (chunk) => {
+    created.items.forEach(i => DroppedItemStack.create(ItemStack.deserialise(i.stack), wrold, i.x, i.y, 0, 0));
+    iterate2DArray(wrold.chunks, chunk => {
       chunk.world = wrold;
-      iterate2DArray(chunk.blocks, (block) => {
+      iterate2DArray(chunk.blocks, block => {
         if (block) block.world = wrold;
       });
     });
@@ -643,14 +602,14 @@ class World {
   // evlisten = {};
 
   hasBoss() {
-    return this.entities.some((x) => x.isBoss);
+    return this.entities.some(x => x.isBoss);
   }
   firstBoss() {
-    return this.entities.find((x) => x.isBoss);
+    return this.entities.find(x => x.isBoss);
   }
 
   print() {
-    iterate2DArray(this.chunks, (c) => iterate2DArray(c.tiles, (t) => console.log(t)));
+    iterate2DArray(this.chunks, c => iterate2DArray(c.tiles, t => console.log(t)));
   }
 
   floorFlightCircle(x, y, color, speed) {
@@ -678,6 +637,19 @@ class World {
         ),
       );
     });
+  }
+  /**
+   * Gets entities from the world that fall in a circle.
+   * @param {number} cx Center of the circle.
+   * @param {number} cy Center of the circle.
+   * @param {number} radius Radius of the circle.
+   */
+  entitiesInCircle(cx, cy, radius) {
+    const r2 = radius * radius;
+    for (const entity of this.entities) {
+      const dist2 = entity.pos.subXY(cx, cy).magSqr;
+      if (entity.tangible && dist2 <= r2 + entity.hitSize * 0.5) this.hitE(entity, dist2, knockmul, damagemul);
+    }
   }
 }
 export { World };

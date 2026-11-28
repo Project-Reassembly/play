@@ -11,8 +11,8 @@ Registries.entities.add("tonk", { type: "modular-tank", hidden: true });
 Registries.entities.add("recycled", {
   type: "player",
   name: "The Recycled",
-  description: "The player's avatar when playing as URoW. Slow and fairly fragile.",
-  details:
+  /*#cmft*/ description: "The player's avatar when playing as URoW. Slow and fairly fragile.",
+  /*#cmft*/ details:
     "URoW's largest and most recent project - an autonomous, reconstructable machine capable of assembling basic factory parts. The ability to create machines whilst defending them was unprecedented, and is sure to be key to reclaiming the planet. It's - #7byou're#7- - their final hope.",
   health: 200,
   components: [
@@ -34,8 +34,8 @@ Registries.entities.alias("recycled", "scrap-player");
 Registries.entities.add("integrity", {
   type: "player",
   name: "Integrity",
-  description: "The player's avatar when playing as ITI. Sturdy, and fairly fast.",
-  details:
+  /*#cmft*/ description: "The player's avatar when playing as ITI. Sturdy, and fairly fast.",
+  /*#cmft*/ details:
     "InfiniTech Industries' advanced remote-control unit integrated into a standard defense drone. Noramlly operated by a member of staff from a nearby space station, but can accept a Model 23-V7 AI or better for autonomous operation, as seen in the Automated Defense Units.",
   health: 350,
   components: [
@@ -57,8 +57,8 @@ Registries.entities.add("endeavour", {
   type: "player",
   hidden: true,
   name: "Endeavour",
-  description: "The player's avatar when playing as Chrono Creations. Fairly sturdy, and fast.",
-  details: "Sorry, no lore here.",
+  /*#cmft*/ description: "The player's avatar when playing as Chrono Creations. Fairly sturdy, and fast.",
+  /*#cmft*/ details: "Sorry, no lore here.",
   health: 250,
   components: [
     { image: "npc.ccc.player.head", width: 32, height: 32, xOffset: -3 },
@@ -78,8 +78,8 @@ Registries.entities.add("proton", {
   type: "player",
   hidden: true,
   name: "Proton",
-  description: "The player's avatar when playing as PETI. Fragile and fast, with powerful weaponry.",
-  details: "Sorry, no lore here.",
+  /*#cmft*/ description: "The player's avatar when playing as PETI. Fragile and fast, with powerful weaponry.",
+  /*#cmft*/ details: "Sorry, no lore here.",
   health: 100,
   components: [
     { image: "npc.peti.player.head", width: 32, height: 32, xOffset: -3 },
@@ -99,8 +99,8 @@ Registries.entities.alias("proton", "peti-player");
 
 Registries.entities.add("scavenger", {
   name: "Scavenger",
-  description: "Basic enemy entity for most corporations. Spawns inside ruined structures all over the world.",
-  details:
+  /*#cmft*/ description: "Basic enemy entity for most corporations. Spawns inside ruined structures all over the world.",
+  /*#cmft*/ details:
     "The remnants of a bygone civilisation, and every failed attempt at planetary colonisation. They roam the surface, searching for new intruders to protect their homeworld, and collect resources to support their efforts.\nMost have limited knowledge of factory operations, and very few know of their construction.",
   type: "equipped-entity",
   health: 150,
@@ -125,8 +125,8 @@ Registries.entities.add("scavenger", {
 });
 Registries.entities.add("scrap-sentinel", {
   name: "Scrap Sentinel",
-  description: "Strong enemy entity for most corporations. Spawns inside larger ruined structures.",
-  details:
+  /*#cmft*/ description: "Strong enemy entity for most corporations. Spawns inside larger ruined structures.",
+  /*#cmft*/ details:
     "Unlike Scavengers, these machines prefer to stay close to their 'homes'. They are the guardians of the ruined structures, and try to keep them safe from the inevitable corporate raids. They tend to have greater factory knowledge, but still have too limited resources and facilities to produce true automated lines.\nIn different circumstances, these may have been caregivers and protectors for less fortunate machines.\n\nNo machine is fortunate here.",
   type: "equipped-entity",
   health: 400,
@@ -152,9 +152,9 @@ Registries.entities.add("iti-corporate-merchant", {
   type: "interactable-entity",
   team: "iti",
   name: "ITI Corporate Merchant",
-  description:
+  /*#cmft*/ description:
     "Merchant for #>>icon.iti#i-InfiniTech Industries#--. Sells some ITI items, for a #-islight#-- 25% premium.\nSpawns in a world after playing for #=-10 minutes#--, and will try to spawn close to ITI structures, including those built by a player.",
-  details:
+  /*#cmft*/ details:
     "Specialised drone sent to most off-world operations, once it can be reasonably assumed that the area is safe.\nProvides corporate assistance to startup factories, but are known for naming their own prices. ",
   inventorySize: 1,
   components: [
@@ -284,8 +284,8 @@ Registries.entities.add("instigated-iti-defense", {
 Registries.entities.add("iti-defense", {
   type: "interactable-entity",
   name: "ITI Personnel Defender",
-  description: "Defender spawned when attacking the #i-ITI Corporate Merchant#--, in groups of three, up to 3 times. Sometimes calls reinforcements.",
-  details:
+  /*#cmft*/ description: "Defender spawned when attacking the #i-ITI Corporate Merchant#--, in groups of three, up to 3 times. Sometimes calls reinforcements.",
+  /*#cmft*/ details:
     "Standard defense drone dispatched to protect non-combatants in dangerous and violent situations. Fairly lightly armed for ITI, but strong enough to protect against common threats.",
   health: 500,
   reactions: [
@@ -315,8 +315,8 @@ Registries.entities.add("iti-defense", {
 Registries.entities.add("scrapper", {
   name: "The Scrapper",
   type: "equipped-entity",
-  description: "First boss fight - spawns 30 minutes after the start of the game. Warns players 5 minutes before it spawns.",
-  details: "URoW's previous project. A massive robot, armed with a large minigun and a triple-shot fragmentation cannon.\nBuilt to protect through force alone, its AI's function degraded over time, eventually losing all but the most basic reasoning - now it can barely differentiate 'friend' from 'foe'.",
+  /*#cmft*/ description: "First boss fight - spawns 30 minutes after the start of the game. Warns players 5 minutes before it spawns.",
+  /*#cmft*/ details: "URoW's previous project. A massive robot, armed with a large minigun and a triple-shot fragmentation cannon.\nBuilt to protect through force alone, its AI's function degraded over time, eventually losing all but the most basic reasoning - now it can barely differentiate 'friend' from 'foe'.",
   health: 2000,
   speed: 2.5,
   isBoss: true,

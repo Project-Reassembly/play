@@ -17,9 +17,7 @@ export class TimedCondition extends WorldEventCondition {
     if (this.seconds) this.time += (+this.seconds || 0) * 60;
     if (this.minutes) this.time += (+this.minutes || 0) * 3600;
     if (this.hours) this.time += (+this.hours || 0) * 216000;
-    delete this.seconds;
-    delete this.minutes;
-    delete this.hours;
+    this.seconds = this.minutes = this.hours = undefined;
   }
   /** @param {World} world */
   isMet(world) {

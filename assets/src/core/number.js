@@ -336,38 +336,60 @@ class Vector {
 }
 globalThis.v = Vector;
 
-/** Slow turning helper function. Returns `direction`, rotated by up to `amount` degrees, in a way such that `direction` converges to the direction of `(toX,toY) - (x,y)`
- * @param {number} amount Maximum amount to turn.
+/** Holds the result of the last output of `turn(...)`. */
+const _turn = { direction: 0, left: 0 };
+/**
+ * Turns a direction towards facing a point by up to a certain amount, and reports the amount left to turn. \
+ * Stores the new direction in `_turn.direction`, and the amount left in `_turn.left`. \
+ * `direction` and `amount` should be in radians.
+ * @param {number} direction Old direction to turn from.
+ * @param {number} x Current X position
+ * @param {number} y Current Y position
+ * @param {number} toX Target X position
+ * @param {number} toY Target Y position
+ * @param {number} amount Maximum turn per call.
  */
 function turn(direction, x, y, toX, toY, amount) {
-  let delta = new Vector(toX - x, toY - y);
-  //Define variables
-  let currentDirection = Vector.fromAngle(direction).angle; //Find current angle, standardised
-  let targetDirection = delta.angle; //Find target angle, standardised
-  if (targetDirection === currentDirection) return { direction, left: 0 }; //Do nothing if facing the right way
-  /** Amount left to turn */
-  let deltaRot = targetDirection - currentDirection;
-  //Rotation correction
-  if (deltaRot < -180) {
-    deltaRot += 360;
-  } else if (deltaRot > 180) {
-    deltaRot -= 360;
-  }
-  let sign = deltaRot < 0 ? -1 : 1; //Get sign: -1 if negative, 1 if positive
-  let deltaD = 0;
-  let left = 0;
-  //Choose smaller turn
-  if (Math.abs(deltaRot) > amount) {
-    deltaD = amount * sign;
-    left = Math.abs(deltaRot) - amount;
-  } else {
-    deltaD = deltaRot;
-    left = 0;
-  }
-  direction += deltaD;
-  //Turn
-  return { direction, left };
-}
+  const target = Math.atan2(toY - y, toX - x);
+  let d = target - direction;
+  if (d > Math.PI) d -= 2 * Math.PI;
+  else if (d < -Math.PI) d += 2 * Math.PI;
+
+  if (d > amount)       { _turn.direction = direction + amount;  _turn.left = d - amount; }
+  else if (d < -amount) { _turn.direction = direction - amount;  _turn.left = -d - amount; }
+  else                  { _turn.direction = direction + d;       _turn.left = 0; }
+}   
+
+// /** Slow turning helper function. Returns `direction`, rotated by up to `amount` degrees, in a way such that `direction` converges to the direction of `(toX,toY) - (x,y)`
+//  * @param {number} amount Maximum amount to turn.
+//  */
+// function turn(direction, x, y, toX, toY, amount) {
+//   //Define variables
+//   let targetDirection = Math.atan2(toY - y, toX - x); //Find target angle, standardised
+//   if (targetDirection === direction) return { direction, left: 0 }; //Do nothing if facing the right way
+//   /** Amount left to turn */
+//   let deltaRot = targetDirection - direction;
+//   //Rotation correction
+//   if (deltaRot < -180) {
+//     deltaRot += 360;
+//   } else if (deltaRot > 180) {
+//     deltaRot -= 360;
+//   }
+//   let sign = deltaRot < 0 ? -1 : 1; //Get sign: -1 if negative, 1 if positive
+//   let deltaD = 0;
+//   let left = 0;
+//   //Choose smaller turn
+//   if (Math.abs(deltaRot) > amount) {
+//     deltaD = amount * sign;
+//     left = Math.abs(deltaRot) - amount;
+//   } else {
+//     deltaD = deltaRot;
+//     left = 0;
+//   }
+//   direction += deltaD;
+//   //return new direction, and amount left
+//   return { direction, left };
+// }
 
 /**Returns `true` with a specified chance. */
 function tru(chance) {
@@ -413,5 +435,5 @@ export function maxI(array) {
 globalThis.mi = minIF;
 
 export const rnd = new Randomiser();
-export { clamp, colinterp, index, propertySort, roundNum, shortenedNumber, tru, turn, Vector };
+export { _turn, clamp, colinterp, index, propertySort, roundNum, shortenedNumber, tru, turn, Vector };
 

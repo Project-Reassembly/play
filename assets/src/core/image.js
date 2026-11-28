@@ -91,23 +91,28 @@ export class ImageContainer {
    * @param {boolean} flipV Whether or not to flip the image vertically.
    */
   static draw(img, x, y, width, height, angle = 0, flipV = false) {
-    const loaded = img instanceof this ? img : Registries.images.tryGet(img);
-    noSmooth();
-    if (loaded instanceof this) {
-      loaded.draw(x, y, width, height, angle, flipV);
-    } else if (!loaded) {
-      //Replace with a 'missing texture' image
-      const i = Registries.images.tryGet("error")?.image;
-      if (i) image(i, x, y, width, height);
-    } else {
-      //Try to draw it directly if not
-      try {
-        image(loaded, x, y, width, height);
-      } catch (error) {
-        //Replace with a working image, if possible
+    try {
+      const loaded = img instanceof this ? img : Registries.images.tryGet(img);
+      noSmooth();
+      if (loaded instanceof this) {
+        loaded.draw(x, y, width, height, angle, flipV);
+      } else if (!loaded) {
+        //Replace with a 'missing texture' image
         const i = Registries.images.tryGet("error")?.image;
         if (i) image(i, x, y, width, height);
+      } else {
+        //Try to draw it directly if not
+        try {
+          image(loaded, x, y, width, height);
+        } catch (error) {
+          //Replace with a working image, if possible
+          const i = Registries.images.tryGet("error")?.image;
+          if (i) image(i, x, y, width, height);
+        }
       }
+    } catch (e) {
+      console.error(`Could not draw '${img}'`);
+      throw e;
     }
   }
 }

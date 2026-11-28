@@ -119,7 +119,7 @@ export class BulletComponent {
   ondraw(bullet) {}
   /** Get CMFT describing this component. @param {BulletModel} model  */
   getInfo(model) {
-    return `#c-<? ${this.constructor.name}>`;
+    return /*#cmft*/ `#c-<? ${this.constructor.name}>`;
   }
 }
 
@@ -172,11 +172,11 @@ export class MovementComponent extends BulletComponent {
   /** Get CMFT describing this component. @param {BulletModel} model */
   getInfo(model) {
     let speed = (this.speed * 60) / blockSize;
-    let speedtxt = `Moves#-- at #i-${speed} tiles/s`;
+    let speedtxt = /*#cmft*/ `Moves#-- at #i-${speed} tiles/s`;
     if (model.has(ExtraUpdatesComponent)) {
       const amt = model.get(ExtraUpdatesComponent).amount;
       if (amt >= model.lifetime - 1) speedtxt = "#i-Hitscan#i-";
-      else speedtxt = `Moves#-- at #i-${speed * (amt + 1)} tiles/s`;
+      else speedtxt = /*#cmft*/ `Moves#-- at #i-${speed * (amt + 1)} tiles/s`;
     }
     return `#i-${speedtxt}${
       this.decel > 0 ? `\n#-- decelerating to #i-${roundNum((Math.max(this.speed - this.decel * model.lifetime, 0) * 60) / blockSize, 2)} tiles/s#--`
@@ -231,11 +231,10 @@ export class InstantMovementComponent extends BulletComponent {
   onupdate(bullet) {
     if (bullet.entity?.target && bullet.data.get("instantMoved")) {
       //If a target exists
-      const range = bullet.entity.pos.sub(new Vector(bullet.entity.target.x, bullet.entity.target.y)).magnitude;
+      const range = bullet.entity.pos.subXY(bullet.entity.target.x, bullet.entity.target.y).magnitude;
       //find end pos
-      let epos = bullet.pos.add(Vector.fromAngleRad(bullet.directionRad).scale(range));
-      bullet.x = tx;
-      bullet.y = ty;
+      bullet.x = bullet.x + Math.cos(bullet.directionRad) * range;
+      bullet.y = bullet.y + Math.sin(bullet.directionRad) * range;
       bullet.data.set("instantMoved", true);
     }
   }
@@ -248,6 +247,9 @@ export class InstantMovementComponent extends BulletComponent {
 class TrackingComponent extends BulletComponent {
   turnSpeed = 1;
   range = 0;
+  init(){
+    this.turnSpeed = this.turnSpeed / 180 * Math.PI;
+  }
   onspawn(bullet) {
     bullet.data.set("target", null);
   }
@@ -294,7 +296,7 @@ export class TrackNearestComponent extends TrackingComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#b-Tracks#-- the #b-nearest enemy#-- ~ #b-${roundNum(this.range / 30, 1)} tiles`;
+    return /*#cmft*/ `#b-Tracks#-- the #b-nearest enemy#-- ~ #b-${roundNum(this.range / 30, 1)} tiles`;
   }
 }
 
@@ -326,7 +328,7 @@ export class TrackNearSourceTargetComponent extends TrackingComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#b-Tracks#-- the #b-enemy pointed at#-- ~ #b-${roundNum(this.range / 30, 1)} tiles`;
+    return /*#cmft*/ `#b-Tracks#-- the #b-enemy pointed at#-- ~ #b-${roundNum(this.range / 30, 1)} tiles`;
   }
 }
 
@@ -340,7 +342,7 @@ export class TrackSourceTargetComponent extends TrackingComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#b-Tracks your mouse#-- ~ #b-${roundNum(this.range / 30, 1)} tiles`;
+    return /*#cmft*/ `#b-Tracks your mouse#-- ~ #b-${roundNum(this.range / 30, 1)} tiles`;
   }
 }
 
@@ -443,7 +445,7 @@ export class MOABAdventureTrailComponent extends ParticleTrailComponent {
   init() {
     this.trailColour = col.convert(this.trailColour);
     this.trailColourTo = this.trailColourTo ? col.convert(this.trailColourTo) : this.trailColour;
-    delete this.colours;
+    this.colours = undefined;
   }
   /**@param {BulletInstance} bullet @param {Vector} from @param {Vector} to @param {number} spacing  */
   trail(bullet, from, to, spacing) {
@@ -497,7 +499,7 @@ export class PierceComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#e-${this.amount}#-- pierce`;
+    return /*#cmft*/ `#e-${this.amount}#-- pierce`;
   }
 }
 export class InfinitePierceComponent extends BulletComponent {
@@ -533,7 +535,7 @@ export class DamageComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#c-${this.amount}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage`;
+    return /*#cmft*/ `#c-${this.amount}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage`;
   }
 }
 // old 'conditionalPierce'
@@ -561,7 +563,7 @@ export class DamagePierceComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#c-${this.amount}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage\n#e-pierce#-- if damage remaining`;
+    return /*#cmft*/ `#c-${this.amount}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage\n#e-pierce#-- if damage remaining`;
   }
 }
 
@@ -579,7 +581,7 @@ export class StatusInflictionComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#--Inflicts #a-${Registries.statuses.tryGet(this.effect)?.name ?? this.effect}#-- for #a-${time(this.duration)}`;
+    return /*#cmft*/ `#--Inflicts #a-${Registries.statuses.tryGet(this.effect)?.name ?? this.effect}#-- for #a-${time(this.duration)}`;
   }
 }
 
@@ -592,7 +594,7 @@ export class KnockbackComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#b-${(this.amount * 60) / blockSize} tiles/s#-- impulse`;
+    return /*#cmft*/ `#b-${(this.amount * 60) / blockSize} tiles/s#-- impulse`;
   }
 }
 export class InstantKnockbackComponent extends BulletComponent {
@@ -685,7 +687,7 @@ export class BulletTraceComponent extends TraceComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#=-Creates ${this.number} bullet(s) on expiry:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
+    return /*#cmft*/ `#=-Creates ${this.number} bullet(s) on expiry:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
   }
 }
 
@@ -759,7 +761,7 @@ export class ExplosionComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#c-${this.damage}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage ~ #e-${roundNum(this.radius / 30, 1)} tile#-- radius`;
+    return /*#cmft*/ `#c-${this.damage}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage ~ #e-${roundNum(this.radius / 30, 1)} tile#-- radius`;
   }
 }
 
@@ -795,7 +797,7 @@ export class HitExplosionComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#c-${this.damage}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage ~ #e-${roundNum(this.radius / 30, 1)} tile#-- radius`;
+    return /*#cmft*/ `#c-${this.damage}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage ~ #e-${roundNum(this.radius / 30, 1)} tile#-- radius`;
   }
 }
 export class NuclearExplosionComponent extends BulletComponent {
@@ -829,7 +831,7 @@ export class NuclearExplosionComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#a*nuclear explosion!#--\n#c- ${this.damage}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage ~ #e-${roundNum(this.radius / 30, 1)} tile#-- radius`;
+    return /*#cmft*/ `#a*nuclear explosion!#--\n#c- ${this.damage}${this.spread ? `±${this.spread}` : ""} ${this.damageType}#-- damage ~ #e-${roundNum(this.radius / 30, 1)} tile#-- radius`;
   }
 }
 
@@ -868,7 +870,7 @@ export class FragBulletComponent extends BulletEmissionComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#=-${this.number} frag bullet(s):\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
+    return /*#cmft*/ `#=-${this.number} frag bullet(s):\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
   }
 }
 export class HitBulletComponent extends BulletEmissionComponent {
@@ -877,7 +879,7 @@ export class HitBulletComponent extends BulletEmissionComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#=-${this.number} bullet(s) on hit:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
+    return /*#cmft*/ `#=-${this.number} bullet(s) on hit:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
   }
 }
 export class SpawnBulletComponent extends BulletEmissionComponent {
@@ -886,7 +888,7 @@ export class SpawnBulletComponent extends BulletEmissionComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#=-${this.number} bullet(s) on spawn:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
+    return /*#cmft*/ `#=-${this.number} bullet(s) on spawn:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
   }
 }
 export class KillBulletComponent extends BulletEmissionComponent {
@@ -895,7 +897,7 @@ export class KillBulletComponent extends BulletEmissionComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#=-${this.number} bullet(s) on kill:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
+    return /*#cmft*/ `#=-${this.number} bullet(s) on kill:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
   }
 }
 export class IntervalBulletComponent extends BulletEmissionComponent {
@@ -915,7 +917,7 @@ export class IntervalBulletComponent extends BulletEmissionComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#=-${this.number} bullet(s) every ${roundNum(this.interval / 60, 1)}s:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
+    return /*#cmft*/ `#=-${this.number} bullet(s) every ${roundNum(this.interval / 60, 1)}s:\n#=-| ${this.bullet.createInfo().replaceAll("\n", "\n#=-| ")}`;
   }
 }
 export class IncendiaryComponent extends BulletComponent {
@@ -958,7 +960,7 @@ export class IncendiaryComponent extends BulletComponent {
   }
   /** Get CMFT describing this component. */
   getInfo() {
-    return `#--${this.binomial ? "up to " : `#6-${this.chance * 100}%#-- chance of `}#6-${this.count} fires#-- ~ #6-${this.fire.damage} damage#-- / #6-${roundNum(this.fire.interval, 1)}s`;
+    return /*#cmft*/ `#--${this.binomial ? "up to " : `#6-${this.chance * 100}%#-- chance of `}#6-${this.count} fires#-- ~ #6-${this.fire.damage} damage#-- / #6-${roundNum(this.fire.interval, 1)}s`;
   }
 }
 

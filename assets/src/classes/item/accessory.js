@@ -34,7 +34,7 @@ export class Accessory extends Item {
     this.modifiers.forEach((v) => v.active(entity) && v.ev_atkPerformed(entity, charged));
   }
   createExtendedDetails() {
-    return `#=-When Equipped:\n${this.modifiers.length !== 0 ? " - " + this.modifiers.map((m) => m.createExtendedTooltip().split("\n").join("\n   ")) : " #c-No effect."}`;
+    return /*#cmft*/ `#=-When Equipped:\n${this.modifiers.length !== 0 ? " - " + this.modifiers.map((m) => m.createExtendedTooltip().split("\n").join("\n   ")) : " #c-No effect."}`;
   }
 }
 
@@ -82,18 +82,18 @@ export class PunchModifierComponent extends AccessoryModifier {
   createExtendedTooltip() {
     let s = "";
     const ammotext =
-      this.ammoUsed ?
+      /*#cmft*/ this.ammoUsed ?
         `[#>>${Registries.items.tryGet(this.ammoUsed)?.image ?? "error"}#e-${Registries.items.tryGet(this.ammoUsed)?.name ?? this.ammoUsed} x${this.ammoCount}#=-]`
       : "[ Punch ]";
     if (this.normal) {
       const punch = Registries.small.punch_types.get(this.normal),
         /** @type {BulletModel} */ bullet = Registries.bullets.tryGet(punch.bullet);
-      s += `#d-Replaces punches#-- with #d-${punch.name}#--:\n#=-${ammotext}:\n #=-| ${bullet.createInfo().replaceAll("\n", "\n #=-| ")}`;
+      s += /*#cmft*/ `#d-Replaces punches#-- with #d-${punch.name}#--:\n#=-${ammotext}:\n #=-| ${bullet.createInfo().replaceAll("\n", "\n #=-| ")}`;
     }
     if (this.charged) {
       const punch = Registries.small.punch_types.get(this.charged),
         /** @type {BulletModel} */ bullet = Registries.bullets.tryGet(punch.bullet);
-      s += `#d-Replaces#db charged#d- punches#-- with #d-${punch.name}#--:\n#=-${ammotext}:\n #=-| ${bullet.createInfo().replaceAll("\n", "\n #=-| ")}`;
+      s += /*#cmft*/ `#d-Replaces#db charged#d- punches#-- with #d-${punch.name}#--:\n#=-${ammotext}:\n #=-| ${bullet.createInfo().replaceAll("\n", "\n #=-| ")}`;
     }
     return s;
   }

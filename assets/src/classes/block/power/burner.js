@@ -80,7 +80,7 @@ class Burner extends PowerGenerator {
     )
       .map(
         ([type, tme]) =>
-          `#>>${Registries.items.tryGet(type)?.image}#6- ${time(tme)}#-- #=-(#e-${shortenedNumber(this.powerGeneration * time)}#-- total power#=-)`,
+          `#>>${Registries.items.tryGet(type)?.image}#6- ${time(tme)}#-- #=-(#e-${shortenedNumber(this.powerGeneration * tme)}#-- total power#=-)`,
       )
       .join("\n  ")}`;
   }

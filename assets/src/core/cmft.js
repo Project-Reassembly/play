@@ -74,13 +74,13 @@ export const Decoration = new (class DecorationConsts {
   });
 })();
 
-const styleVals = new Set(Object.values(Decoration.styles));
+const styles = new Set(Object.values(Decoration.styles));
 
-/** Additional colours from long specifications. @type {Map<string,import("./color.js").color>} */
+/** Additional colours for long specifications. @type {Map<string,import("./color.js").color>} */
 export const extras = new Map();
 
-const cols = [..."0123456789abcdefinphsryl+v@~="],
-  styles = [..."binkX*"];
+const colcodes = [..."0123456789abcdefinphsryl+v@~="],
+  stylecodes = [..."binkX*"];
 /** A collection of text components, with methods for manipulating them collectively.*/
 class Collection {
   /** All-in-one text formatter.
@@ -141,8 +141,8 @@ class Collection {
             // use it
             const colstr = source.substring(j, i);
             if (colstr.length === 0) colour = null;
-            else if (/^0x[0-9a-fA-F]{1,8}$/.test(colstr)) colour = col.fromHex(colstr.substring(2));
-            else if (/^#[0-9a-fA-F]{1,8}$/.test(colstr)) colour = col.fromHex(colstr.substring(1));
+            else if (/^0x[0-9a-fA-F]{3,8}$/.test(colstr)) colour = col.fromhex(colstr.substring(2));
+            else if (/^#[0-9a-fA-F]{3,8}$/.test(colstr)) colour = col.fromhex(colstr.substring(1));
             else if (/^-?\d+$/.test(colstr)) colour = parseInt(colstr) | 0;
             else if (extras.has(colstr)) colour = extras.get(colstr);
             // else if (Registries.corps.has(colstr)) colour = Corporation.colorof(colstr);
@@ -169,7 +169,7 @@ class Collection {
             // use it
             const stylestr = source.substring(j, i);
             if (stylestr.length === 0) style = "normal";
-            else if (styleVals.has(stylestr)) style = parseInt(stylestr);
+            else if (styles.has(stylestr)) style = stylestr;
             else return this.#error(`Invalid long style specification '${stylestr}' at ${i}`);
             // eat closing ]
             i++;
@@ -181,8 +181,8 @@ class Collection {
         }
         // console.log(`text component started at ${i}/${source.length} (start ${start})`)
         start = i--;
-      } else if (source.substring(i, i + 2) === "\\#") {
-        // console.log(`escaped hash`)
+      } else if (source[i] === "\\") {
+        // console.log(`escaped symbol`)
         i++;
       }
     }
@@ -227,13 +227,13 @@ class Collection {
    * @param {Collection | Text} comp
    */
   add(comp) {
-    if (comp instanceof Collection) comp.components.forEach(x => this.add(x));
+    if (comp instanceof Collection) for (const x of comp.components) this.add(x);
     else this.components.push(comp);
     return this;
   }
   newline() {
     let c = this.components.at(-1);
-    if (c instanceof Text) c.append("\n");
+    if (!(c instanceof Icon)) c.append("\n");
     else this.components.push(new Text("\n"));
   }
   hasNewline() {
@@ -258,7 +258,7 @@ class Collection {
     return this.components.map(x => `${x}`).join();
   }
   splitWords() {
-    return new Collection(...this.components.map(x => x.split(/(?= )/)).flat());
+    return new Collection(...this.components.map(x => x.split(/\b/)).flat());
   }
   splitLines() {
     return new Collection(...this.components.map(x => x.split(/(?<=\n)/)).flat());
@@ -323,7 +323,6 @@ class Collection {
   }
   /** Like `wrapComponents`, but ignores any lines that aren't the first. */
   truncateComponents(maxChars = 100) {
-    let lines = [];
     let currentLine = new Collection();
     //for each word index
     for (let index = 0; index < this.components.length; index++) {
@@ -464,7 +463,7 @@ class Text {
 /** A "text" component that turns a code (like `#>>icon.iti`) into an image. (like ![](../../textures/icon/iti.png))*/
 class Icon extends Text {
   constructor(image) {
-    super(image);
+    super(image.trim());
   }
   /**@readonly */
   get length() {
@@ -551,7 +550,7 @@ class ProgressBar extends Text {
   }
   #shape(x, y, width, height) {
     beginShape();
-    if (this.style === "normal") {
+    if (this.style === "normal" || this.style === "bold") {
       vertex(x, y + height);
       vertex(x + width, y + height);
       vertex(x + width, y);
@@ -892,7 +891,7 @@ function blank() {
 /** Assembles all possible format codes, using the input string. */
 function formatTest(char = "A") {
   const escaped = escape(char);
-  return cols.flatMap(c => styles.map(s => `#${c}${s}${escaped}`)).join("");
+  return colcodes.flatMap(c => stylecodes.map(s => `#${c}${s}${escaped}`)).join("");
 }
 
 globalThis.ft = formatTest;
@@ -900,5 +899,5 @@ globalThis.ft = formatTest;
 /**
  * Handler and classes for the **CMFT** (**Component Model for Formatting Text**) text formatter.
  * */
-export { blank, Collection, Directive, Directives, Drawer, drawer, Element, escape, formatTest, Icon, Loader, Text };
+export { blank, Collection, Directive, Directives, Drawer, drawer, Element, escape, formatTest, Icon, Loader, ProgressBar, Text };
 

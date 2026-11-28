@@ -6,56 +6,56 @@ createLinkedBlockAndItem(
   "Sandstone Wall",
   "block.sandstone-wall",
   { type: "wall", health: 90 },
-  { description: "A block of sandstone.\n\nCould be used as defense.", marketValue: 1 },
+  { /*#cmft*/ description: "A block of sandstone.\n\nCould be used as defense.", marketValue: 1 },
 );
 createLinkedBlockAndItem(
   "stone-wall",
   "Stone Wall",
   "block.stone-wall",
   { type: "wall", health: 150 },
-  { description: "A block of solid stone.\nCould be used as defense.", marketValue: 2.5 },
+  { /*#cmft*/ description: "A block of solid stone.\nCould be used as defense.", marketValue: 2.5 },
 );
 createLinkedBlockAndItem(
   "coal-wall",
   "Coal Wall",
   "block.coal-wall",
   { type: "wall", health: 120, explosiveness: 0.6 },
-  { description: "A block of coal.\nCould be used as defense, though this may not be the best idea.", marketValue: 3.3 },
+  { /*#cmft*/ description: "A block of coal.\nCould be used as defense, though this may not be the best idea.", marketValue: 3.3 },
 );
 createLinkedBlockAndItem(
   "scrap-wall",
   "Scrap Wall",
   "base.scrap",
   { type: "wall", health: 300 },
-  { description: "A block of electrical scrap.\n\nCould be used as defense.", marketValue: 5 },
+  { /*#cmft*/ description: "A block of electrical scrap.\n\nCould be used as defense.", marketValue: 5 },
 );
 createLinkedBlockAndItem(
   "copper-wall",
   "Copper Wall",
   "base.copper",
   { type: "wall", health: 400 },
-  { description: "A solid copper cube.\n\nCould be used as defense.", marketValue: 15, hidden: true },
+  { /*#cmft*/ description: "A solid copper cube.\n\nCould be used as defense.", marketValue: 15, hidden: true },
 );
 createLinkedBlockAndItem(
   "iron-wall",
   "Iron Wall",
   "base.iron",
   { type: "wall", health: 600 },
-  { description: "A solid iron cube.\nSomehow doesn't rust.\n\nCould be used as defense.", marketValue: 52, hidden: true },
+  { /*#cmft*/ description: "A solid iron cube.\nSomehow doesn't rust.\n\nCould be used as defense.", marketValue: 52, hidden: true },
 );
 createLinkedBlockAndItem(
   "tungsten-wall",
   "Tungsten Wall",
   "base.tungsten",
   { type: "wall", health: 1500, armour: 25 },
-  { description: "An extremely dense cube of tungsten.\nGood thing you're a robot.\n\nCould be used as defense.", marketValue: 625, hidden: true },
+  { /*#cmft*/ description: "An extremely dense cube of tungsten.\nGood thing you're a robot.\n\nCould be used as defense.", marketValue: 625, hidden: true },
 );
 createLinkedBlockAndItem(
   "titanium-wall",
   "Titanium Wall",
   "base.titanium",
   { type: "wall", health: 2000, armour: 5 },
-  { description: "A cube of titanium.\n\nCould be used as defense.", marketValue: 900, hidden: true },
+  { /*#cmft*/ description: "A cube of titanium.\n\nCould be used as defense.", marketValue: 900, hidden: true },
 );
 //## OFFENSIVE ##
 createLinkedBlockAndItem(
@@ -63,7 +63,7 @@ createLinkedBlockAndItem(
   "Bomb",
   "bomb.basic",
   { type: "bomb", health: 50, fuseEffect: "burning" },
-  { description: "Explodes violently when any enemy gets near.\nCan also be manually triggered.", marketValue: 15 },
+  { /*#cmft*/ description: "Explodes violently when any enemy gets near.\nCan also be manually triggered.", marketValue: 15 },
 );
 createLinkedBlockAndItem(
   "landmine",
@@ -72,7 +72,7 @@ createLinkedBlockAndItem(
   { type: "bomb", health: 50, hiddenImg: "bomb.landmine.hidden", walkable: true, autoDetonationRange: 20, detonationDelay: 35 },
   {
     image: "bomb.landmine.item",
-    description:
+    /*#cmft*/ description:
       "Explodes violently when any enemy gets near.\n(Mostly) hidden from enemy teams, and can be walked over.\nExplodes faster than normal bombs.\nDoes not indicate its fuse.",
     marketValue: 25,
   },
@@ -127,7 +127,7 @@ createLinkedBlockAndItem(
     accelerable: false,
   },
   {
-    description: "A Bomb powered by a runaway chain reaction of decaying Uranium.\n#5iPreview Content",
+    /*#cmft*/ description: "A Bomb powered by a runaway chain reaction of decaying Uranium.\n#5iPreview Content",
     hidden: true,
     rarity: Item.rarity.BLUE,
     marketValue: 2500,
@@ -148,7 +148,7 @@ createLinkedBlockAndItem(
     impactFrame: "nuke-impact",
     accelerable: false,
   },
-  { description: "#4-Now I am become Death, destroyer of worlds.\n#5iPreview Content", hidden: true, rarity: Item.rarity.RARE, marketValue: 25000 },
+  { /*#cmft*/ description: "#4-Now I am become Death, destroyer of worlds.\n#5iPreview Content", hidden: true, rarity: Item.rarity.RARE, marketValue: 25000 },
 );
 //## CRAFTERS ##
 //Scrap Tier [0]
@@ -276,14 +276,14 @@ createLinkedBlockAndItem(
     powerDraw: 3.3333333334,
     maxPower: 10000,
   },
-  { description: "A simple construction, capable of crafting basic machinery, weapons and ammunition.\n\nCan reproduce.", marketValue: 30 },
+  { /*#cmft*/ description: "A simple construction, capable of crafting basic machinery, weapons and ammunition.\n\nCan reproduce.", marketValue: 30 },
 );
 createLinkedBlockAndItem(
   "scrap-disassembler",
   "Scrap Disassembler",
   "crafter.scrap-disassembler",
   { type: "uncrafter", title: "Scrap Disassembler", inventorySize: 3, resultSize: 4, counterpart: "scrap-assembler" },
-  { description: "A machine capable of reversing the work of a Scrap Assembler.", marketValue: 60 },
+  { /*#cmft*/ description: "A machine capable of reversing the work of a Scrap Assembler.", marketValue: 60 },
 );
 createLinkedBlockAndItem(
   "scrap-smelter",
@@ -299,7 +299,7 @@ createLinkedBlockAndItem(
       { inputs: [{ item: "raw-copper", count: 2 }], outputs: [{ item: "copper-ingot", count: 1 }], time: 60 },
     ],
   },
-  { description: "Smelts and casts basic ores into ingot form.", marketValue: 40 },
+  { /*#cmft*/ description: "Smelts and casts basic ores into ingot form.", marketValue: 40 },
 );
 createLinkedBlockAndItem(
   "scrap-compressor",
@@ -327,7 +327,7 @@ createLinkedBlockAndItem(
     powerDraw: 8.3333333334,
     maxPower: 10000,
   },
-  { description: "Compresses low-tier resources into cubes.", marketValue: 60 },
+  { /*#cmft*/ description: "Compresses low-tier resources into cubes.", marketValue: 60 },
 );
 //Copper Tier [1]
 createLinkedBlockAndItem(
@@ -432,7 +432,7 @@ createLinkedBlockAndItem(
     ],
   },
   {
-    description: "Constructs stable machines for use in production and defense.\nMade in the #>>crafter.scrap-assembler#=-Scrap Assembler#--.",
+    /*#cmft*/ description: "Constructs stable machines for use in production and defense.\nMade in the #>>crafter.scrap-assembler#=-Scrap Assembler#--.",
     marketValue: 140,
   },
 );
@@ -453,7 +453,7 @@ createLinkedBlockAndItem(
       { inputs: [{ item: "raw-electrum", count: 2 }], outputs: [{ item: "electrum-ingot", count: 1 }], time: 105 },
     ],
   },
-  { description: "Smelts and casts ores into ingot form.\nSlightly faster, and can smelt Iron and Electrum.", marketValue: 215 },
+  { /*#cmft*/ description: "Smelts and casts ores into ingot form.\nSlightly faster, and can smelt Iron and Electrum.", marketValue: 215 },
 );
 //## DRILLS ##
 //Scrap Tier [0]
@@ -475,8 +475,8 @@ createLinkedBlockAndItem(
     tickEffect: "burning",
   },
   {
-    description:
-      "Crappy hand-made drill which slowly collects coal from below it.\nUses half of it to fuel itself.\nReplace with a powered #>>drill.scrap-drill.ui#=-Scrap Drill#-- if possible, since it's much more efficient.",
+    /*#cmft*/ description:
+      "Crappy hand-made drill which slowly collects #>>ore.coal#--Coal from below it.\nUses half of it to fuel itself.\nReplace with a powered #>>drill.scrap-drill.ui#=-Scrap Drill#-- if possible, since it's much more efficient.",
     marketValue: 15,
   },
 );
@@ -496,9 +496,9 @@ createLinkedBlockAndItem(
     inventorySize: 1,
     title: "Scrap Drill",
     powerDraw: 0.5,
-    maxPower: 1000,
+    maxPower: 750,
   },
-  { description: "Slowly collects resources from below it.", marketValue: 15 },
+  { /*#cmft*/ description: "Slowly collects resources from below it.\nCan drill #>>ore.copper#--Copper.", marketValue: 15 },
 );
 //Copper Tier [1]
 createLinkedBlockAndItem(
@@ -530,7 +530,7 @@ createLinkedBlockAndItem(
     powerDraw: 0.8333333334,
     maxPower: 1000,
   },
-  { description: "Slowly collects resources from below it.\nCan drill Iron and Electrum.", marketValue: 60 },
+  { /*#cmft*/ description: "Slowly collects resources from below it.\nCan drill #>>ore.iron#--Iron and #>>ore.electrum#--Electrum.", marketValue: 60 },
 );
 //## CONVEYOR ##
 //Scrap Tier [0]
@@ -539,7 +539,7 @@ createLinkedBlockAndItem(
   "Scrap Conveyor",
   "conveyor.scrap-conveyor.ui",
   { type: "conveyor", moveTime: 18, baseImg: "base.scrap", beltImg: "conveyor.scrap-conveyor.belt" },
-  { description: "A slow-moving belt.\nTransports items from one place to another.", marketValue: 1.5 },
+  { /*#cmft*/ description: "A slow-moving belt.\nTransports items from one place to another.", marketValue: 1.5 },
 );
 createLinkedBlockAndItem(
   "scrap-unloader",
@@ -547,7 +547,7 @@ createLinkedBlockAndItem(
   "conveyor.scrap-unloader.ui",
   { type: "unloader", moveTime: 18, baseImg: "base.scrap", beltImg: "conveyor.scrap-unloader.belt" },
   {
-    description: "A slow-moving belt.\nTransports items from one place to another.\nPulls selected items from the block behind it.",
+    /*#cmft*/ description: "A slow-moving belt.\nTransports items from one place to another.\nPulls selected items from the block behind it.",
     marketValue: 2.5,
   },
 );
@@ -557,7 +557,7 @@ createLinkedBlockAndItem(
   "Basic Conveyor",
   "conveyor.basic-conveyor.ui",
   { type: "conveyor", moveTime: 15, baseImg: "base.basic", beltImg: "conveyor.basic-conveyor.belt", health: 150 },
-  { description: "A slightly faster-moving belt.\nTransports items from one place to another.", marketValue: 5 },
+  { /*#cmft*/ description: "A slightly faster-moving belt.\nTransports items from one place to another.", marketValue: 5 },
 );
 createLinkedBlockAndItem(
   "basic-unloader",
@@ -565,7 +565,7 @@ createLinkedBlockAndItem(
   "conveyor.basic-unloader.ui",
   { type: "unloader", moveTime: 15, baseImg: "base.basic", beltImg: "conveyor.basic-unloader.belt", health: 150 },
   {
-    description: "A slightly faster-moving belt.\nTransports items from one place to another.\nPulls selected items from the block behind it.",
+    /*#cmft*/ description: "A slightly faster-moving belt.\nTransports items from one place to another.\nPulls selected items from the block behind it.",
     marketValue: 10,
   },
 );
@@ -581,7 +581,7 @@ createLinkedBlockAndItem(
     indicatorImg: "conveyor.basic-level-loader.indicator",
     health: 150,
   },
-  { description: "A specialised unloader which will leave up to a certain number of items behind.", marketValue: 25 },
+  { /*#cmft*/ description: "A specialised unloader which will leave up to a certain number of items behind.", marketValue: 25 },
 );
 createLinkedBlockAndItem(
   "basic-level-loader",
@@ -596,7 +596,7 @@ createLinkedBlockAndItem(
     health: 150,
   },
   {
-    description:
+    /*#cmft*/ description:
       "A specialised conveyor which only pushes to blocks, not other conveyors.\nWill stop moving items into the block if there are enough already present, to maintain a constant fill level.",
     marketValue: 10,
   },
@@ -616,14 +616,14 @@ createLinkedBlockAndItem(
     range: 2,
     wireColour: [205, 159, 139],
   },
-  { description: "Connects to nearby blocks, distributing power from generators to factories.", marketValue: 10 },
+  { /*#cmft*/ description: "Connects to nearby blocks, distributing power from generators to factories.", marketValue: 10 },
 );
 createLinkedBlockAndItem(
   "scrap-burner",
   "Scrap Coal Burner",
   "generator.scrap-burner",
   { type: "burner", fuelTypes: { coal: 600 }, maxPower: 25000, inventorySize: 1, tickEffect: "burning" },
-  { description: "Burns coal to produce power." },
+  { /*#cmft*/ description: "Burns coal to produce power." },
 );
 createLinkedBlockAndItem(
   "scrap-player-charger",
@@ -638,7 +638,7 @@ createLinkedBlockAndItem(
     range: 2,
     wireColour: [205, 159, 139],
   },
-  { description: "Connects to nearby players, distributing power to them from nearby generators (or batteries).", marketValue: 10 },
+  { /*#cmft*/ description: "Connects to nearby players, distributing power to them from nearby generators (or batteries).", marketValue: 10 },
 );
 // Copper Tier [1]
 createLinkedBlockAndItem(
@@ -656,7 +656,7 @@ createLinkedBlockAndItem(
     range: 4,
     wireColour: [255, 163, 125],
   },
-  { description: "Connects to nearby blocks, distributing power from generators to factories.", marketValue: 12 },
+  { /*#cmft*/ description: "Connects to nearby blocks, distributing power from generators to factories.", marketValue: 12 },
 );
 createLinkedBlockAndItem(
   "basic-relay",
@@ -674,7 +674,7 @@ createLinkedBlockAndItem(
     wireColour: [255, 163, 125],
   },
   {
-    description:
+    /*#cmft*/ description:
       "Connects multiple Power Pylons together, allowing power transfer between them.\nMuch longer range, but doesn't connect to blocks directly.",
   },
 );
@@ -683,7 +683,7 @@ createLinkedBlockAndItem(
   "Basic Battery",
   "block.basic-battery",
   { maxPower: 50000, selectable: true },
-  { description: "Stores a fairly large amount of power for later use." },
+  { /*#cmft*/ description: "Stores a fairly large amount of power for later use." },
 );
 // Preview
 createLinkedBlockAndItem(
@@ -706,7 +706,7 @@ createLinkedBlockAndItem(
     wireColour: [255, 0, 0],
   },
   {
-    description:
+    /*#cmft*/ description:
       "Connects to nearby blocks, distributing power from generators to factories.\nStores and distributes this power to up to 10 enemies unfortunate enough to be in its vicinity.",
     hidden: true,
   },
@@ -717,7 +717,7 @@ createLinkedBlockAndItem(
   "Scrap Storage Unit",
   "storage.scrap",
   { title: "Scrap Storage Unit", type: "container", inventorySize: 12 },
-  { description: "A small box for item storage.", marketValue: 30 },
+  { /*#cmft*/ description: "A small box for item storage.", marketValue: 30 },
 );
 //## TURRETS ##
 createLinkedBlockAndItem(
@@ -752,7 +752,7 @@ createLinkedBlockAndItem(
     powerDraw: 4.1666666667,
   },
   {
-    description: "The Recycle turret mounted on its own small base.\nRequires power.",
+    /*#cmft*/ description: "The Recycle turret mounted on its own small base.\nRequires power.",
     marketValue: 100, //65
   },
 );
@@ -763,7 +763,7 @@ createLinkedBlockAndItem(
   "base.scrap.smooth",
   { type: "turret-base", connectorImage: "turret-base.scrap.connector", otherPart: "scrap-turret-controller" },
   {
-    description: "Basic block to increase the  maximum size of turrets on  a Scrap Turret Controller.",
+    /*#cmft*/ description: "Basic block to increase the  maximum size of turrets on  a Scrap Turret Controller.",
     marketValue: 20, // 3 plates = 15
   },
 );
@@ -773,7 +773,7 @@ createLinkedBlockAndItem(
   "turret-controller.scrap.base",
   { type: "turret-controller", connectorImage: "turret-base.scrap.connector", otherPart: "scrap-turret-base", maxSize: 2 },
   {
-    description:
+    /*#cmft*/ description:
       "Mounting point for turrets.\nMaximum turret size depends on number of bases.\nCheck the#>>icon.database#=-database#-- for placement examples.",
     marketValue: 100,
   },
@@ -785,7 +785,7 @@ createLinkedBlockAndItem(
   { type: "turret-base", connectorImage: "turret-base.peti.connector", otherPart: "peti-turret-controller" },
   {
     corp: "peti",
-    description: "Block to increase the maximum size of turrets on a PETI Turret Controller.\n#5iPreview Content",
+    /*#cmft*/ description: "Block to increase the maximum size of turrets on a PETI Turret Controller.\n#5iPreview Content",
     hidden: true,
     marketValue: 200, // 3 plates = 15
   },
@@ -797,7 +797,7 @@ createLinkedBlockAndItem(
   { type: "turret-controller", connectorImage: "turret-base.peti.connector", otherPart: "peti-turret-base", maxSize: 6 },
   {
     corp: "peti",
-    description:
+    /*#cmft*/ description:
       "Mounting point for PETI turrets.\nMaximum size depends on number of bases.\nPlace them in a cross-shaped pattern.\n#5iPreview Content",
     hidden: true,
     marketValue: 1000,
@@ -816,7 +816,7 @@ createLinkedBlockAndItem(
     baseImg: "turret.recycle.base",
   },
   {
-    description: "A specialised turret that pulls items towards it, and puts them into its inventory.\nRequires power.",
+    /*#cmft*/ description: "A specialised turret that pulls items towards it, and puts them into its inventory.\nRequires power.",
     marketValue: 100, //65
   },
 );
@@ -826,14 +826,14 @@ createLinkedBlockAndItem(
   "Plasma Generator",
   "base.tungsten",
   { type: "plasma-generator" },
-  { description: "Pressurises and superheats gas in the atmosphere into plasma.\n#5iPreview Content", hidden: true, corp: "peti", marketValue: 5200 },
+  { /*#cmft*/ description: "Pressurises and superheats gas in the atmosphere into plasma.\n#5iPreview Content", hidden: true, corp: "peti", marketValue: 5200 },
 );
 createLinkedBlockAndItem(
   "plasma-tank",
   "Plasma Tank",
   "tank.plasma-tank.base",
   { type: "plasma-tank", capacity: 512, plasma: "tank.plasma-tank.plasma" },
-  { description: "Stores plasma for later use.\n#5iPreview Content", hidden: true, corp: "peti", marketValue: 3250 },
+  { /*#cmft*/ description: "Stores plasma for later use.\n#5iPreview Content", hidden: true, corp: "peti", marketValue: 3250 },
 );
 createLinkedBlockAndItem(
   "plasma-pipeline",
@@ -849,7 +849,7 @@ createLinkedBlockAndItem(
     outputPlasma: "ppipe.plasma-pipeline.output-plasma",
   },
   {
-    description: "A pressurised pipe for moving high-temperature ionised gas, known as plasma.\n#5iPreview Content",
+    /*#cmft*/ description: "A pressurised pipe for moving high-temperature ionised gas, known as plasma.\n#5iPreview Content",
     hidden: true,
     corp: "peti",
     marketValue: 500,
@@ -871,7 +871,7 @@ createLinkedBlockAndItem(
     capacity: 32,
   },
   {
-    description:
+    /*#cmft*/ description:
       "A specialised pipe for increasing the pressure of plasma, allowing more to fit through the same pipes.\n2 pipes in , 1 pipe out.\n\nCan't compress plasma above 12 bar.\n#5iPreview Content",
     hidden: true,
     corp: "peti",
@@ -890,7 +890,7 @@ createLinkedBlockAndItem(
     capacity: 16,
   },
   {
-    description:
+    /*#cmft*/ description:
       "A specialised pipe for decreasing the pressure of plasma, allowing other blocks to use it.\n1 pipe in , 2 pipes out.\n\nCan't decompress plasma below 1 bar.\n#5iPreview Content",
     hidden: true,
     corp: "peti",
@@ -903,7 +903,7 @@ createLinkedBlockAndItem(
   "Message Unit",
   "block.message",
   { type: "sign" },
-  { description: "A small digital storage device for holding messages.", hidden: true },
+  { /*#cmft*/ description: "A small digital storage device for holding messages.", hidden: true },
 );
 //## TONK ##
 createLinkedBlockAndItem(
@@ -912,7 +912,7 @@ createLinkedBlockAndItem(
   "block.message",
   { type: "tank-assembler", range: 1 },
   {
-    description:
+    /*#cmft*/ description:
       "Assembles a tank out of blocks.\nContainers add inventory space, Conveyors add speed, and Weapons in containers are mounted on the tank.\n#5iPreview Content",
     hidden: true,
     rarity: Item.rarity.RARE,
@@ -925,7 +925,7 @@ createLinkedBlockAndItem(
   "capitalism.iti.launch",
   { type: "launch-pad", podImage: "capitalism.iti.pod" },
   {
-    description: "Launches batches of items to space, ready to be collected by #>>icon.iti#i-InfiniTech Industries#--.",
+    /*#cmft*/ description: "Launches batches of items to space, ready to be collected by #>>icon.iti#i-InfiniTech Industries#--.",
     corp: "iti",
     marketValue: 1250,
   },
@@ -936,7 +936,7 @@ createLinkedBlockAndItem(
   "capitalism.iti.land",
   { type: "landing-pad", podImage: "capitalism.iti.pod" },
   {
-    description: "Buys items from #>>icon.iti#i-InfiniTech Industries#--, and receives them.\nMust be given an item to use for reference.",
+    /*#cmft*/ description: "Buys items from #>>icon.iti#i-InfiniTech Industries#--, and receives them.\nMust be given an item to use for reference.",
     corp: "iti",
     marketValue: 1250,
   },
@@ -947,7 +947,7 @@ createLinkedBlockAndItem(
   "Structure Reader",
   "block.dev.structurereader",
   { title: "Structure Reader", type: "dev::structurereader", health: 1000000 },
-  { description: "Outputs a structure array into the console.\n#yiDevelopment Item", rarity: Item.rarity.DEV, hidden: true },
+  { /*#cmft*/ description: "Outputs a structure array into the console.\n#yiDevelopment Item", rarity: Item.rarity.DEV, hidden: true },
 );
 createLinkedBlockAndItem(
   "dev::itemcatalog",
@@ -955,7 +955,7 @@ createLinkedBlockAndItem(
   "block.dev.itemcatalog",
   { title: "Item Catalog", type: "dev::itemcatalog", health: 1000000 },
   {
-    description: "Contains an infinite supply of every currently registered item.\nAlso has a trash slot.\n#yiDevelopment Item",
+    /*#cmft*/ description: "Contains an infinite supply of every currently registered item.\nAlso has a trash slot.\n#yiDevelopment Item",
     rarity: Item.rarity.DEV,
     hidden: true,
   },
@@ -965,7 +965,7 @@ createLinkedBlockAndItem(
   "Command Block",
   "block.dev.commandblock",
   { type: "dev::commandblock", health: 1000000 },
-  { description: "Executes a pre-set command on activation.\n#yiDevelopment Item", rarity: Item.rarity.DEV, hidden: true },
+  { /*#cmft*/ description: "Executes a pre-set command on activation.\n#yiDevelopment Item", rarity: Item.rarity.DEV, hidden: true },
 );
 createLinkedBlockAndItem(
   "dev::commandblock.chain",
@@ -973,7 +973,7 @@ createLinkedBlockAndItem(
   "block.dev.commandblock.chain",
   { type: "dev::commandblock", health: 1000000, chaining: true, rotatable: true },
   {
-    description: "Executes a pre-set command on activation.\nCan be pointed into another command block to chain.\n#yiDevelopment Item",
+    /*#cmft*/ description: "Executes a pre-set command on activation.\nCan be pointed into another command block to chain.\n#yiDevelopment Item",
     rarity: Item.rarity.DEV,
     hidden: true,
   },
@@ -984,7 +984,7 @@ createLinkedBlockAndItem(
   "block.dev.commandblock.loop",
   { type: "dev::commandblock", health: 1000000, loops: true },
   {
-    description: "Executes a pre-set command continuously on activation.\nActivation while running will stop execution.\n#yiDevelopment Item",
+    /*#cmft*/ description: "Executes a pre-set command continuously on activation.\nActivation while running will stop execution.\n#yiDevelopment Item",
     rarity: Item.rarity.DEV,
     hidden: true,
   },

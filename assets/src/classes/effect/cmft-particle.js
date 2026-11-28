@@ -7,8 +7,6 @@ export class CMFTParticle extends Particle {
   constructor(x, y, direction = 0, lifetime = 30, speed = 4, decel = 0, text = "#4-Particle", size = 20) {
     super({ lifetime, speed, decel }, x, y, direction);
     this.#drawer = CMFT.drawer(text, size).noBG();
-    delete this.colours;
-    delete this.colour;
   }
   draw() {
     push();

@@ -14,7 +14,7 @@ import { ItemStack } from "./item-stack.js";
 class DroppedItemStack extends PhysicalObject {
   constructor() {
     super();
-    delete this.team;
+    this.team = undefined;
   }
   item = ItemStack.EMPTY;
   delay = 30;

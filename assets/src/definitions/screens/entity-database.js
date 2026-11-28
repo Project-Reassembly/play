@@ -327,8 +327,8 @@ function updateEntityDescrPanels(
 ) {
   if (!entity) {
     c_detail_right.text = c_tech.text = c_detail_left.text = "";
-    c_name.text = "#-b       <<         Entity Database          >>";
-    c_desc.text = "#a-Select some content#-- to view its details!";
+    /*#cmft*/ c_name.text = "#-b       <<         Entity Database          >>";
+    /*#cmft*/ c_desc.text = "#a-Select some content#-- to view its details!";
     c_close.setOutlineColour(col.mono(60));
     c_close.press = null;
     c_close.interactive = false;
@@ -338,12 +338,12 @@ function updateEntityDescrPanels(
   c_close.press = close;
   c_close.interactive = true;
 
-  c_name.text = `[#>>${entity.uiImage}#--] #@b${name}#--`;
+  /*#cmft*/ c_name.text = `[#>>${entity.uiImage}#--] #@b${name}#--`;
   c_name.rarityColour = rarity || col.accent;
 
   const color = "#" + col.hex(Corporation.colorof(corp) || col.white);
   const icolor = Registries.images.tryGet(entity.uiImage)?.color || col.white;
-  let s = `#abStandard Details#a-\n-----------------------------------------------
+  let /*#cmft*/ s = `#abStandard Details#a-\n-----------------------------------------------
 ${Corporation.get(corp) ? `#=-Affiliation:#-- #[${Corporation.colorof(corp)}]-${Corporation.nameof(corp)}` : "#=-No Corporate Affiliation"}
 
 #=-Defensive Capability:
@@ -351,18 +351,18 @@ ${Corporation.get(corp) ? `#=-Affiliation:#-- #[${Corporation.colorof(corp)}]-${
 `;
 
   if (entity.armour) {
-    s += ` #6-${entity.armour}#-- armour\n`;
-    if (entity.armourToughness) s += `  (#g-${entity.armourToughness}#-- toughness)\n`;
+    /*#cmft*/ s += ` #6-${entity.armour}#-- armour\n`;
+    if (entity.armourToughness) /*#cmft*/ s += `  (#g-${entity.armourToughness}#-- toughness)\n`;
   }
-  if (entity.shield) s += ` #i-${entity.shield ?? 0}#-- initial shield\n`;
-  if (entity.shieldRating) s += ` #b-${entity.shieldRating}#-- shield rating\n`;
+  if (entity.shield) /*#cmft*/ s += ` #i-${entity.shield ?? 0}#-- initial shield\n`;
+  if (entity.shieldRating) /*#cmft*/ s += ` #b-${entity.shieldRating}#-- shield rating\n`;
   if (entity instanceof Player) {
-    s += `\n#=-Power Information:\n #e-${shortenedNumber(entity.maxPower)}#-- max power\n #e-${shortenedNumber(entity.passivePowerUse * 60)}/s#-- passive power use #=-(#h-${time(entity.maxPower / entity.passivePowerUse)}#-- off-grid time#=-)\n #e-${shortenedNumber(entity.assemblerPowerUse * 60)}/s#-- assembler power use #=-(#h-${time(entity.maxPower / entity.assemblerPowerUse, 1)}#-- off-grid time#=-)\n`;
+    /*#cmft*/ s += `\n#=-Power Information:\n #e-${shortenedNumber(entity.maxPower)}#-- max power\n #e-${shortenedNumber(entity.passivePowerUse * 60)}/s#-- passive power use #=-(#h-${time(entity.maxPower / entity.passivePowerUse)}#-- off-grid time#=-)\n #e-${shortenedNumber(entity.assemblerPowerUse * 60)}/s#-- assembler power use #=-(#h-${time(entity.maxPower / entity.assemblerPowerUse, 1)}#-- off-grid time#=-)\n`;
   }
 
   c_detail_left.text = s;
   c_detail_left.rarityColour = rarity;
-
+  //#cmft
   c_tech.text = `#rbTechnical Details#r-\n------------------------------------------
 #>>icon.int#n-Type:#-- ${entity.type ?? "entity"} #=-(#e-${entity.constructor.name}#=-)
 #n-Registry Name:#-- ${entity.registryName}
@@ -372,7 +372,7 @@ ${Corporation.get(corp) ? `#=-Affiliation:#-- #[${Corporation.colorof(corp)}]-${
 
   c_desc.text = "#=bDescription#=-\n-----------------------------------------------\n#--" + uncon.description ?? "<no description provided>";
   let edt = "#ibAdditional Details#i-\n------------------------------------------\n#--";
-
+  //#end
   if (entity instanceof EquippedEntity) {
     const lh = entity.leftHand.get(0),
       rh = entity.rightHand.get(0),
@@ -383,52 +383,54 @@ ${Corporation.get(corp) ? `#=-Affiliation:#-- #[${Corporation.colorof(corp)}]-${
     const wlh = willShow(lh),
       wrh = willShow(rh);
     if (wlh || wrh) {
+      //#cmft
       dt += "#=-Weapons:\n";
       if (wlh) dt += ` #e-Left Arm: ${itemLine(lh)}\n`;
       if (wrh) dt += ` #e-Right Arm: ${itemLine(rh)}\n`;
+      //#end
     }
     if (acc && acc.some(v => willShow(v))) {
-      dt += `#=-Accessories:\n`;
+      /*#cmft*/ dt += `#=-Accessories:\n`;
       for (const a of acc) {
         if (!willShow(a)) continue;
         dt += ` ${itemLine(a)}\n`;
       }
     }
     if (ammo && ammo.some(v => willShow(v))) {
-      dt += `#=-Ammunition:\n`;
+      /*#cmft*/ dt += `#=-Ammunition:\n`;
       for (const m of ammo) {
         if (!willShow(m)) continue;
         dt += ` ${itemLine(m)}\n`;
       }
     }
     if (inv && inv.some(v => willShow(v))) {
-      dt += `#=-Inventory:\n`;
+      /*#cmft*/ dt += `#=-Inventory:\n`;
       for (const i of inv) {
         if (!willShow(i)) continue;
         dt += ` ${itemLine(i)}\n`;
       }
     }
     if (dt) edt += dt;
-    else edt += "#=-No Items\n";
+    else /*#cmft*/ edt += "#=-No Items\n";
   }
 
   if (entity instanceof InteractableEntity) {
     edt += "\n";
-    if (uncon.reactions) edt += "#=-Reacts to environment\n";
-    if (uncon.dialogue) edt += "#=-Can be talked to\n";
+    if (uncon.reactions) /*#cmft*/ edt += "#=-Reacts to environment\n";
+    if (uncon.dialogue) /*#cmft*/ edt += "#=-Can be talked to\n";
     if (uncon.trades) {
-      edt += "#=-Can be traded with:\n";
+      /*#cmft*/ edt += "#=-Can be traded with:\n";
       const trader = constructFromType({ trades: uncon.trades }, TradingManager),
         cx = +uncon.tradeCostX ?? 1;
       for (const [item, info] of trader.currentTrades) {
-        edt += ` ${itemLine(new ItemStack(item))}#e- for #a-\$${shortenedNumber((Registries.items.get(item)?.marketValue ?? 0) * cx)}\n`;
+        /*#cmft*/ edt += ` ${itemLine(new ItemStack(item))}#e- for #a-\$${shortenedNumber((Registries.items.get(item)?.marketValue ?? 0) * cx)}\n`;
       }
     }
   }
   c_detail_right.text = edt;
 
-  if (entity instanceof Player) c_name.text += ` #=-[#a-Player#=-]`;
-  if (entity.isBoss) c_name.text += ` #=-[#c-Boss#=-]`;
+  if (entity instanceof Player) /*#cmft*/ c_name.text += ` #=-[#a-Player#=-]`;
+  if (entity.isBoss) /*#cmft*/ c_name.text += ` #=-[#c-Boss#=-]`;
 
   if (uncon.details) c_detail_left.text += `\n#7i${uncon.details}`;
 }
@@ -438,7 +440,7 @@ function willShow(istk) {
 /** @param {ItemStack} istk  */
 function itemLine(istk) {
   const item = istk.getItem();
-  return item ?
+  /*#cmft*/ return item ?
       `#e-${
         istk.min !== undefined && istk.max !== undefined ? `${istk.min}-${istk.max} `
         : istk.count > 1 ? `${istk.count} `

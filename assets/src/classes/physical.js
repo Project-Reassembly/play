@@ -1,5 +1,5 @@
 import { col } from "../core/color.js";
-import { clamp, rnd, turn, Vector } from "../core/number.js";
+import { _turn, clamp, rnd, turn, Vector } from "../core/number.js";
 import Integrate from "../lib/integrate.js";
 import { debug } from "../play/debug.js";
 import { emitEffect } from "../play/effects.js";
@@ -62,17 +62,8 @@ export class PhysicalObject extends Integrate.RegisteredItem {
   }
 
   move(dx, dy, ignoresBlocks = false) {
-    let hx = Math.round(this.x / blockSize);
-    let hy = Math.round(this.y / blockSize);
     this._moveX(dx, ignoresBlocks);
     this._moveY(dy, ignoresBlocks);
-    //time to die
-    if (ignoresBlocks) return;
-    let here = this.world.getBlock(hx, hy, "blocks");
-    let inBlock = here && !here.walkable && this.collidesWith(here);
-    if (inBlock && this instanceof ShootableObject) {
-      this.damage("suffocate", 5);
-    }
   }
 
   _moveX(dx, ignoresBlocks = false) {
@@ -162,34 +153,9 @@ export class PhysicalObject extends Integrate.RegisteredItem {
   hitHorizontalWall(x, y) {}
 
   rotateTowards(x, y, amount) {
-    let res = turn(this.direction, this.x, this.y, x, y, amount);
-    this.direction = res.direction;
-    // let delta = new Vector(x - this.x, y - this.y);
-    // //Define variables
-    // let currentDirection = Vector.fromAngle(this.direction).angle; //Find current angle, standardised
-    // let targetDirection = delta.angle; //Find target angle, standardised
-    // if (targetDirection === currentDirection) return; //Do nothing if facing the right way
-    // let deltaRot = targetDirection - currentDirection;
-    // //Rotation correction
-    // if (deltaRot < -180) {
-    //   deltaRot += 360;
-    // } else if (deltaRot > 180) {
-    //   deltaRot -= 360;
-    // }
-    // let sign = deltaRot < 0 ? -1 : 1; //Get sign: -1 if negative, 1 if positive
-    // let deltaD = 0;
-    // let done = false;
-    // //Choose smaller turn
-    // if (Math.abs(deltaRot) > amount) {
-    //   deltaD = amount * sign;
-    //   done = true;
-    // } else {
-    //   deltaD = deltaRot;
-    //   done = false;
-    // }
-    // //Turn
-    // this.direction += deltaD;
-    return res.left === 0;
+    turn(this.directionRad, this.x, this.y, x, y, amount);
+    this.directionRad = _turn.direction;
+    return _turn.left <= 1e-12;
   }
 
   moveTowards(x, y, speed, turnSpeed, rotate = false, ignoreBlocks = false) {
@@ -297,7 +263,7 @@ export class ShootableObject extends PhysicalObject {
   _shieldShowTime = 0;
   /** uh oh */
   useYellowShield = false;
-  /** Damage reduction for shield health. More effective vs. higher damage values. Should use a similar scale to armour value.*/
+  /** Damage reduction for shield health. More effective vs. higher damage values. Somehow even more sensitive than armour toughness - values between [0,1] are most common.*/
   shieldRating = 0;
 
   /** Damage reduction. Less effective vs. higher damage values. */
@@ -308,20 +274,6 @@ export class ShootableObject extends PhysicalObject {
   init() {
     super.init();
     this.maxHealth = this.health;
-  }
-  takeDamage(type, amount = 0, source = null) {
-    let oldHP = this.health;
-    if (amount === 0) return 0;
-    this.createDamageNumber(Math.min(amount, this.health));
-    this.health -= amount;
-    if (!(this.health > 0)) {
-      this.health = 0;
-      if (!this.dead) {
-        this.dead = true;
-        this.onHealthZeroed(type, source);
-      }
-    }
-    return oldHP - this.health;
   }
   createDamageNumber(amount) {
     this._baseDamageNumber(amount, this.x, this.y);
@@ -365,7 +317,7 @@ export class ShootableObject extends PhysicalObject {
         y,
         rnd.float(0, Math.PI * 2),
         60,
-        this.size / 30 + Math.sqrt(frac),
+        this.size / blockSize + Math.sqrt(frac),
         0.025,
         Math.round(mag),
 
@@ -387,37 +339,76 @@ export class ShootableObject extends PhysicalObject {
    * @param {Bullet} bullet
    */
   hitByBullet(bullet) {}
-  /**Deals damage to this object. If health goes below zero, the object is removed.*/
+  /**Deals damage to this object. If health goes below zero, the object is removed.
+   *  Returns the amount of damage the object should have taken, but didn't either block or take (due to, for example, not having enough health) */
   damage(type = "normal", amount = 0, source = null) {
+    if (amount < 0) return 0;
+
+    // If shield, do stuff
+    if (this.shield) amount = this.#damage_shield_dr(amount);
+    if (!amount) return 0;
+
     this._healthbarShowTime = 180;
+
+    // If armour, do stuff
+    if (this.armour) amount = this.#damage_armour_dr(amount);
+
+    return this.takeDamage(type, amount, source);
+  }
+  /** First stage of damage - modifies shields based on shield rating. Returns the reduced damage, which may be zero if the shield fully blocks it. @param {number} amount */
+  #damage_shield_dr(incoming) {
+    // else, show it
     this._shieldShowTime = 30;
-    if (this.shield > 0) {
-      const oldshield = this.shield;
-      const sdam = Math.max(this.calcShield(amount), 0);
-      this.createShieldDamageNumber(Math.min(sdam, this.shield));
-      this.shield -= sdam;
-      if (this.shield <= 0) {
-        this.breakShield();
-        amount -= oldshield;
-      } else return oldshield - this.shield;
+    const shieldIDR = DR.shieldim(incoming, this.shieldRating);
+    const reduced = incoming / shieldIDR;
+    // shield blocks it
+    if (reduced <= this.shield) {
+      this.shield -= reduced;
+      this.createShieldDamageNumber(reduced);
+      return 0;
     }
-    return this.takeDamage(type, Math.max(this.calcArmour(amount), 0), source);
+    // shield breaks
+    this.createShieldDamageNumber(this.shield);
+    this.breakShield();
+    // remove shield damage reduction from shield breaks
+    return (reduced - this.shield) * shieldIDR;
   }
-  /**@readonly Natural logarithm of 1.4 */
-  static LN1p4 = Math.log1p(0.4);
-  /** Calculate the damage to deal to this entity after applying armour. */
-  calcArmour(amount) {
-    let at = Math.log1p(this.armourToughness) / ShootableObject.LN1p4;
-    return amount * (1 - ((1 - (at + 1) / (this.armour + at + 1)) ** 0.3) ** (amount ** (1 - (at + 1) / 10)));
+  /** Second stage - armour and armour toughness. */
+  #damage_armour_dr(incoming) {
+    return DR.armour(incoming, this.armour, this.armourToughness);
   }
-  /** Calculate the damage to do to the entity's shield. */
-  calcShield(amount) {
-    return this.shield > 0 ? (amount + 1) ** (1 / (this.shieldRating / 400 + 1)) - 1 : 0;
+  /** Final stage of damage - actually reducing health. */
+  takeDamage(type, amount = 0, source = null) {
+    let oldHP = this.health;
+    if (amount === 0) return 0;
+    this.createDamageNumber(Math.min(amount, this.health));
+    this.health -= amount;
+    // unlike <=, this handles NaNs properly
+    if (!(this.health > 0)) {
+      this.health = 0;
+      if (!this.dead) {
+        this.dead = true;
+        this.onHealthZeroed(type, source);
+      }
+    }
+    return oldHP - this.health;
   }
   addShield(amount) {
     if (this.shield == 0) this._lastMaxShield = amount;
     else this._lastMaxShield += amount;
     this.shield += amount;
+  }
+  move(dx, dy, ignoresBlocks) {
+    super.move(dx, dy, ignoresBlocks);
+    //time to die
+    if (ignoresBlocks) return;
+    let hx = Math.round(this.x / blockSize);
+    let hy = Math.round(this.y / blockSize);
+    let here = this.world.getBlock(hx, hy);
+    let inBlock = here && !here.walkable && this.collidesWith(here);
+    if (inBlock && this instanceof ShootableObject) {
+      this.damage("suffocate", 5);
+    }
   }
   breakShield() {
     this.shield = 0;
@@ -448,19 +439,22 @@ export class ShootableObject extends PhysicalObject {
       this._healthbarShowTime--;
     }
     if (this._shieldShowTime > 0 && this.shield > 0) {
-      push();
-      const frac = this.shield / this._lastMaxShield;
-      if (this.useYellowShield) {
-        fill(255, 255, 100, frac * 150);
-        stroke(255, 255, 100, frac * 255);
-      } else {
-        stroke(0, 255, 255, frac * 255);
-        fill(0, 255, 255, frac * 150);
-      }
-      ellipse(this.x, this.y, this.width * 1.5, this.height * 1.5);
-      pop();
+      this.drawShield();
       this._shieldShowTime--;
     }
+  }
+  drawShield() {
+    push();
+    const frac = this.shield / this._lastMaxShield;
+    if (this.useYellowShield) {
+      fill(255, 255, 100, frac * 150);
+      stroke(255, 255, 100, frac * 255);
+    } else {
+      stroke(0, 255, 255, frac * 255);
+      fill(0, 255, 255, frac * 150);
+    }
+    ellipse(this.x, this.y, this.width * 1.5, this.height * 1.5);
+    pop();
   }
 }
 
@@ -501,3 +495,83 @@ function createFlashingColourArray(basecol, lightness = 255) {
   let lcol = col.lighten(basecol, lightness);
   return [basecol, lcol, basecol, lcol, basecol, lcol, basecol, lcol, basecol];
 }
+/** Damage Reduction functions. */
+export const DR = {
+  /**
+   * Calculates the received damage for a given armour state.
+   * @param {number} incoming Amount of damage being taken.
+   * @param {number} armour Current armour value.
+   * @param {number} toughness Current armour toughness value.
+   * @param {number} p Controls how quickly the DR falls off for high $d_i$ - higher $p$ gives faster/more falloff for high $d_i$.
+   * @param {number} r Controls how steeply the DR curve rises for armor values.
+   * @returns The reduced damage value.
+   */
+  armour(incoming, armour, toughness) {
+    if (incoming === 0 || armour === 0 || toughness === 0) return incoming;
+
+    const R0 = 1 / (1 + armour);
+    const denom = incoming + Math.sqrt(armour) * toughness;
+    return incoming * (R0 + ((1 - R0) * incoming) / denom);
+  },
+  /**
+   * Calculates the received damage for a given armour state, with given modifiers `p` and `r`. \
+   * The normal `DR.armour(...)` uses `p=1`, `r=0.5`.
+   * @param {number} incoming Amount of damage being taken.
+   * @param {number} armour Current armour value.
+   * @param {number} toughness Current armour toughness value.
+   * @param {number} p Controls how quickly the DR falls off for high $d_i$ - higher $p$ gives faster/more falloff for high $d_i$.
+   * @param {number} r Controls how steeply the DR curve rises for armor values.
+   * @returns The reduced damage value.
+   */
+  armourpr(incoming, armour, toughness, p, r) {
+    if (incoming === 0 || armour === 0 || toughness === 0) return incoming;
+
+    const R0 = 1 / (1 + armour);
+
+    // Inline common exponents — avoids Math.pow overhead
+    const dp =
+      p === 1 ? incoming
+      : p === 2 ? incoming * incoming
+      : p === 3 ? incoming * incoming * incoming
+      : p === 0.5 ? Math.sqrt(incoming)
+      : Math.pow(incoming, p);
+    const ar =
+      r === 1 ? armour
+      : r === 2 ? armour * armour
+      : r === 0.5 ? Math.sqrt(armour)
+      : Math.pow(armour, r);
+
+    const denom = dp + ar * toughness;
+    return incoming * (R0 + ((1 - R0) * dp) / denom);
+  },
+  /**
+   * Calculates the received damage for a shield state.
+   * @param {number} damage Amount of damage being taken.
+   * @param {number} rating Current shield rating.
+   * @returns The reduced damage value.
+   */
+  shield(damage, rating) {
+    if (damage === 0) return 0;
+    return damage / this.shieldim(damage, rating);
+  },
+  /**
+   * Calculates the inverse of the damage multiplier for a shield state.
+   * @param {number} damage Amount of damage being taken.
+   * @param {number} rating Current shield rating.
+   * @returns The reduced damage value.
+   */
+  shieldim(damage, rating) {
+    if (damage === 0) return 0;
+    return 1 + damage * Math.sqrt(rating);
+  },
+  /**
+   * Calculates the damage multiplier for a shield state.
+   * @param {number} damage Amount of damage being taken.
+   * @param {number} rating Current shield rating.
+   * @returns The reduced damage value.
+   */
+  shieldm(damage, rating) {
+    if (damage === 0) return 0;
+    return 1 / this.shieldim(damage, rating);
+  },
+};
