@@ -48,7 +48,11 @@ createLinkedBlockAndItem(
   "Tungsten Wall",
   "base.tungsten",
   { type: "wall", health: 1500, armour: 25 },
-  { /*#cmft*/ description: "An extremely dense cube of tungsten.\nGood thing you're a robot.\n\nCould be used as defense.", marketValue: 625, hidden: true },
+  {
+    /*#cmft*/ description: "An extremely dense cube of tungsten.\nGood thing you're a robot.\n\nCould be used as defense.",
+    marketValue: 625,
+    hidden: true,
+  },
 );
 createLinkedBlockAndItem(
   "titanium-wall",
@@ -148,7 +152,12 @@ createLinkedBlockAndItem(
     impactFrame: "nuke-impact",
     accelerable: false,
   },
-  { /*#cmft*/ description: "#4-Now I am become Death, destroyer of worlds.\n#5iPreview Content", hidden: true, rarity: Item.rarity.RARE, marketValue: 25000 },
+  {
+    /*#cmft*/ description: "#4-Now I am become Death, destroyer of worlds.\n#5iPreview Content",
+    hidden: true,
+    rarity: Item.rarity.RARE,
+    marketValue: 25000,
+  },
 );
 //## CRAFTERS ##
 //Scrap Tier [0]
@@ -162,7 +171,14 @@ createLinkedBlockAndItem(
     inventorySize: 4,
     resultSize: 3,
     recipes: [
-      { inputs: [{ item: "scrap", count: 1 }], outputs: [{ item: "scrap-bullet", count: 100 }], time: 300 },
+      {
+        inputs: [
+          { item: "scrap", count: 1 },
+          { item: "coal", count: 1 },
+        ],
+        outputs: [{ item: "scrap-bullet", count: 50 }],
+        time: 300,
+      },
       {
         inputs: [
           { item: "makeshift-explosive", count: 4 },
@@ -343,6 +359,14 @@ createLinkedBlockAndItem(
     health: 150,
     tickEffect: "basic-crafter-smoke",
     recipes: [
+      {
+        inputs: [
+          { item: "copper", count: 1 },
+          { item: "coal", count: 1 },
+        ],
+        outputs: [{ item: "copper-bullet", count: 50 }],
+        time: 300,
+      },
       { inputs: [{ item: "copper-ingot", count: 1 }], outputs: [{ item: "copper-wire", count: 6 }], time: 120 },
       {
         inputs: [
@@ -432,7 +456,8 @@ createLinkedBlockAndItem(
     ],
   },
   {
-    /*#cmft*/ description: "Constructs stable machines for use in production and defense.\nMade in the #>>crafter.scrap-assembler#=-Scrap Assembler#--.",
+    /*#cmft*/ description:
+      "Constructs stable machines for use in production and defense.\nMade in the #>>crafter.scrap-assembler#=-Scrap Assembler#--.",
     marketValue: 140,
   },
 );
@@ -530,7 +555,10 @@ createLinkedBlockAndItem(
     powerDraw: 0.8333333334,
     maxPower: 1000,
   },
-  { /*#cmft*/ description: "Slowly collects resources from below it.\nCan drill #>>ore.iron#--Iron and #>>ore.electrum#--Electrum.", marketValue: 60 },
+  {
+    /*#cmft*/ description: "Slowly collects resources from below it.\nCan drill #>>ore.iron#--Iron and #>>ore.electrum#--Electrum.",
+    marketValue: 60,
+  },
 );
 //## CONVEYOR ##
 //Scrap Tier [0]
@@ -565,7 +593,8 @@ createLinkedBlockAndItem(
   "conveyor.basic-unloader.ui",
   { type: "unloader", moveTime: 15, baseImg: "base.basic", beltImg: "conveyor.basic-unloader.belt", health: 150 },
   {
-    /*#cmft*/ description: "A slightly faster-moving belt.\nTransports items from one place to another.\nPulls selected items from the block behind it.",
+    /*#cmft*/ description:
+      "A slightly faster-moving belt.\nTransports items from one place to another.\nPulls selected items from the block behind it.",
     marketValue: 10,
   },
 );
@@ -737,9 +766,21 @@ createLinkedBlockAndItem(
           components: [
             { type: "extra-updates", amount: 1 },
             { type: "movement", speed: 15 },
-            { type: "trail", shape: "rhombus", colours: [[80, 62, 55, 100]] },
-            { type: "shape-drawer", shape: "rhombus", fill: "#cd9f8b", width: 12, height: 2 },
-            { type: "damage", damageType: "ballistic", amount: 15, spread: 4 },
+            { type: "trail", shape: "rhombus", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77] },
+            { type: "shape-drawer", shape: "rhombus", fill: 0x85776fff, width: 12, height: 2 },
+            { type: "damage", damageType: "ballistic", amount: 12, spread: 4 },
+          ],
+        },
+        "copper-bullet": {
+          lifetime: 30,
+          light: 30,
+          hitSize: 2.5,
+          components: [
+            { type: "extra-updates", amount: 1 },
+            { type: "movement", speed: 15 },
+            { type: "trail", shape: "rhombus", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77] },
+            { type: "shape-drawer", shape: "rhombus", fill: 0xffa37dff, width: 12, height: 2 },
+            { type: "damage", damageType: "ballistic", amount: 10, spread: 3 },
           ],
         },
       },
@@ -826,7 +867,12 @@ createLinkedBlockAndItem(
   "Plasma Generator",
   "base.tungsten",
   { type: "plasma-generator" },
-  { /*#cmft*/ description: "Pressurises and superheats gas in the atmosphere into plasma.\n#5iPreview Content", hidden: true, corp: "peti", marketValue: 5200 },
+  {
+    /*#cmft*/ description: "Pressurises and superheats gas in the atmosphere into plasma.\n#5iPreview Content",
+    hidden: true,
+    corp: "peti",
+    marketValue: 5200,
+  },
 );
 createLinkedBlockAndItem(
   "plasma-tank",
@@ -984,7 +1030,8 @@ createLinkedBlockAndItem(
   "block.dev.commandblock.loop",
   { type: "dev::commandblock", health: 1000000, loops: true },
   {
-    /*#cmft*/ description: "Executes a pre-set command continuously on activation.\nActivation while running will stop execution.\n#yiDevelopment Item",
+    /*#cmft*/ description:
+      "Executes a pre-set command continuously on activation.\nActivation while running will stop execution.\n#yiDevelopment Item",
     rarity: Item.rarity.DEV,
     hidden: true,
   },

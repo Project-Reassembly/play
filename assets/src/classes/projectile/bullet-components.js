@@ -3,14 +3,14 @@
  * @import { ShootableObject } from "../physical.js";
  */
 import { col } from "../../core/color.js";
-import { constructFromType } from "../../core/constructor.js";
+import { assignPresent } from "../../core/constructor.js";
 import { clamp, rnd, roundNum, time, tru, Vector } from "../../core/number.js";
 import { Registries } from "../../core/registry.js";
 import { rotatedImg, rotatedShape } from "../../core/ui.js";
-import { createEffectBetween, createLinearEffect, Explosion, NuclearExplosion, repeat } from "../../play/effects.js";
+import { createEffectBetween, createLinearEffect, Explosion, NuclearExplosion, repeat, ShapeParticleEmissionEffect } from "../../play/effects.js";
 import { blockSize } from "../../scaling.js";
 import { Fire } from "../effect/fire.js";
-import { legacyShapeParticle } from "../effect/shape-particle.js";
+import { legacyShapeParticle, ShapeParticle } from "../effect/shape-particle.js";
 import { Entity } from "../entity/entity.js";
 import { BulletModel } from "./bullet-model.js";
 
@@ -247,8 +247,8 @@ export class InstantMovementComponent extends BulletComponent {
 class TrackingComponent extends BulletComponent {
   turnSpeed = 1;
   range = 0;
-  init(){
-    this.turnSpeed = this.turnSpeed / 180 * Math.PI;
+  init() {
+    this.turnSpeed = (this.turnSpeed / 180) * Math.PI;
   }
   onspawn(bullet) {
     bullet.data.set("target", null);
@@ -348,7 +348,7 @@ export class TrackSourceTargetComponent extends TrackingComponent {
 
 export class VFXTrailComponent extends InvisibleBulletComponent {
   effect = "default";
-  init(){
+  init() {
     this.effect = Registries.vfx.get(this.effect);
   }
   /** @param {BulletInstance} bullet  */
@@ -363,7 +363,7 @@ export class VFXTrailComponent extends InvisibleBulletComponent {
 }
 
 export class ParticleTrailComponent extends InvisibleBulletComponent {
-  colours = [col.from(255, 255, 255, 200)];
+  colours = [0xffffffac];
   shape = "rhombus";
   width = 0;
   length = 0;
@@ -371,8 +371,20 @@ export class ParticleTrailComponent extends InvisibleBulletComponent {
   light = 0;
   spacing = "speed";
   interval = 3;
-  init() {
+  #vfx = new ShapeParticleEmissionEffect();
+  /**@param {BulletModel} model */
+  init(model) {
     this.colours.forEach((v, i, a) => (a[i] = col.convert(v)));
+    assignPresent(this.#vfx.particle, {
+      colours: this.colours,
+      shape: this.shape,
+      widthFrom: this.width || model.hitSize * 1.25,
+      widthTo: 0,
+      heightFrom: this.width || model.hitSize * 1.25,
+      heightTo: 0,
+      lifetime: this.life || Math.sqrt(model.lifetime * 1.2),
+    });
+    this.#vfx.init();
   }
   /**@param {BulletInstance} bullet */
   onupdate(bullet) {
@@ -389,21 +401,7 @@ export class ParticleTrailComponent extends InvisibleBulletComponent {
   trail(bullet, from, to, spacing) {
     const poses = from.multiLerp(to, Math.ceil(spacing / this.interval));
     poses.forEach(p => {
-      const trailparticle = legacyShapeParticle(
-        p.x,
-        p.y,
-        bullet.directionRad,
-        this.life || (bullet.model.lifetime * 1.2) ** 0.6,
-        0,
-        0,
-        this.shape, //flames
-        this.colours,
-        this.width || bullet.model.hitSize * 1.25,
-        0,
-        this.width || bullet.model.hitSize * 1.25,
-        0,
-        0,
-      );
+      const trailparticle = new ShapeParticle(this.#vfx.particle, p.x, p.y, bullet.directionRad);
       trailparticle.light = this.light;
       bullet.world.particles.push(trailparticle);
     });
@@ -661,8 +659,9 @@ export class BulletTraceComponent extends TraceComponent {
   direction = 0;
   spread = 0;
   spacing = 0;
-  init() {
-    this.bullet = constructFromType(this.bullet, BulletModel);
+  /** @param {BulletModel} model  */
+  init(model) {
+    this.bullet = BulletModel.constructOnce(this.bullet, model.name);
     this.bullet.add(FollowSetPathComponent);
     this.bullet.removeAll(MovementComponent);
     this.bullet.removeAll(InstantMovementComponent);
@@ -845,8 +844,8 @@ class BulletEmissionComponent extends BulletComponent {
 
   speedMin = 0.8;
   speedMax = 1.2;
-  init() {
-    this.bullet = constructFromType(this.bullet, BulletModel);
+  init(model) {
+    this.bullet = BulletModel.constructOnce(this.bullet, model.name);
   }
   emit(bullet) {
     this.bullet.emit(

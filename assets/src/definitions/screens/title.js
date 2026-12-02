@@ -351,11 +351,13 @@ createHealthbarComponent(
   20,
   "both",
   null,
-  "Preloading registries...",
+  "",
   true,
   15,
   loadStats,
-).setGetters("plr", "totalPLREntries");
+)
+  .setGetters("plr", "totalPLREntries")
+  .define("text", () => (loadStats.plr === loadStats.totalPLREntries ? "Registries preloaded." : "Preloading registries..."));
 createHealthbarComponent(
   ["title", "new-game", "ide", "database", "in-game"],
   ["show-load:true"],
@@ -365,11 +367,12 @@ createHealthbarComponent(
   20,
   "both",
   null,
-  "Loading images...",
+  "",
   true,
   15,
   loadStats,
-).setGetters("images", "totalImages");
+).setGetters("images", "totalImages")
+  .define("text", () => (loadStats.images === loadStats.totalImages ? "Images loaded." : "Loading images..."));
 createHealthbarComponent(
   ["title", "new-game", "ide", "database", "in-game"],
   ["show-load:true"],
@@ -379,8 +382,9 @@ createHealthbarComponent(
   20,
   "both",
   null,
-  "Loading cutscenes...",
+  "",
   true,
   15,
   loadStats,
-).setGetters("cutscenes", "totalCutscenes");
+).setGetters("cutscenes", "totalCutscenes")
+  .define("text", () => (loadStats.cutscenes === loadStats.cutscenes ? "Cutscenes loaded." : "Loading cutscenes..."));

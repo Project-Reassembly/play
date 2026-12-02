@@ -200,7 +200,8 @@ Registries.items.add("blast-knuckles", {
   type: "accessory",
   name: "Blast Knuckles",
   image: "accessory.blast-knuckles",
-  /*#cmft*/ description: "#7iGet it? Like brass knuckles? But boom?#--\nUses #-bMakeshift Explosive#--s to make #=-charged punches#-- explode violently.",
+  /*#cmft*/ description:
+    "#7iGet it? Like brass knuckles? But boom?#--\nUses #-bMakeshift Explosive#--s to make #=-charged punches#-- explode violently.",
   modifiers: [{ type: "punch", charged: "blast-punch", ammoUsed: "makeshift-explosive" }],
 });
 Registries.items.add("trading-card", {
@@ -227,9 +228,20 @@ Registries.items.add("scrap-shooter", {
         hitSize: 2.5,
         components: [
           { type: "movement", speed: 15 },
-          { type: "trail", colours: [[80, 62, 55, 100]], shape: "rhombus" },
-          { type: "shape-drawer", shape: "rhombus", fill: "#cd9f8b", width: 8, height: 3 },
-          { type: "damage", damageType: "ballistic", amount: 7, spread: 2 },
+          { type: "trail", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77], shape: "rhombus" },
+          { type: "shape-drawer", shape: "rhombus", fill: 0x85776fff, width: 8, height: 3 },
+          { type: "damage", damageType: "ballistic", amount: 6, spread: 2 },
+        ],
+      },
+      "copper-bullet": {
+        lifetime: 15,
+        light: 30,
+        hitSize: 2.5,
+        components: [
+          { type: "movement", speed: 15 },
+          { type: "trail", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77], shape: "rhombus" },
+          { type: "shape-drawer", shape: "rhombus", fill: 0xffa37dff, width: 8, height: 3 },
+          { type: "damage", damageType: "ballistic", amount: 4, spread: 2 },
         ],
       },
     },
@@ -251,9 +263,10 @@ Registries.items.add("scrap-repeater", {
   marketValue: 200,
   name: "Scrap Repeater",
   corp: "scrap",
-  /*#cmft*/ description: "Shoots bullets far more quickly.\nMore inaccurate.\n\nIf you shoot enough bullets, you can't miss!\n#[0xff8080]iUnique Boss Drop",
+  /*#cmft*/ description:
+    "Shoots bullets far more quickly.\nMore inaccurate.\n\nIf you shoot enough bullets, you can't miss!\n#[0xff8080]iUnique Boss Drop",
   /*#cmft*/ details:
-    "A Gatling-style rotary machine gun, designed to put as many holes in the target in the shortest amount of time as possible. Contains a surprisingly advanced cooling system, powered by the recoil of the gun.\nIt seems to be built for mounting into a much larger frame than your own, as if there was only ever one intended user.",
+    "A Gatling-style rotary machine gun, designed to put as many holes in the target in the shortest amount of time possible. Contains a surprisingly advanced cooling system, powered by the recoil of the gun.\nIt seems to be built for mounting into a much larger frame than your own, as if there was only ever one intended user.",
   image: "weapon.scrap-repeater.item",
   range: 250,
   recoil: 0.15,
@@ -266,10 +279,23 @@ Registries.items.add("scrap-repeater", {
         components: [
           { type: "movement", speed: 10 },
           { type: "extra-updates", amount: 1 },
-          { type: "trail", shape: "rhombus", colours: [[80, 62, 55, 100]] },
-          { type: "shape-drawer", shape: "rhombus", fill: "#cd9f8b", width: 10, height: 2.5 },
+          { type: "trail", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77], shape: "rhombus" },
+          { type: "shape-drawer", shape: "rhombus", fill: 0x85776fff, width: 8, height: 3 },
           { type: "damage", damageType: "ballistic", amount: 5, spread: 2 },
           { type: "knockback", amount: 0.5 },
+        ],
+      },
+      "copper-bullet": {
+        lifetime: 25,
+        light: 30,
+        hitSize: 2.5,
+        components: [
+          { type: "movement", speed: 10 },
+          { type: "extra-updates", amount: 1 },
+          { type: "trail", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77], shape: "rhombus" },
+          { type: "shape-drawer", shape: "rhombus", fill: 0xffa37dff, width: 8, height: 3 },
+          { type: "damage", damageType: "ballistic", amount: 4, spread: 1 },
+          { type: "knockback", amount: 0.4 },
         ],
       },
     },
@@ -491,7 +517,7 @@ Registries.items.add("iti-laser-caster", {
   /*#cmft*/ description:
     "Fires fast-moving incendiary bolts of explosive plasma.\nBolts release smaller fragments on hit, which home in on enemies and set them on fire.",
   /*#cmft*/ details:
-    "The Laser Caster: InfiniTech Industries' first 'big bad' weapon - a massive, fast-moving explosive bols, with additional flames whick seek their own targets. Overall, it was a massive success, but the high power use has dissuaded many users, especially those in high-combat areas.",
+    "The Laser Caster: InfiniTech Industries' first large infantry weapon - a massive, fast-moving explosive bolt, with additional flames whick seek their own targets. Overall, it was a massive success, but the high power use has dissuaded many users, especially those operating in underdeveloped and highly damaged areas.",
   image: "weapon.iti-laser-caster.item",
   range: 400,
   bullets: {
@@ -567,7 +593,8 @@ Registries.items.add("iti-energy-repeater", {
   name: "Energy Repeater",
   marketValue: 3000,
   corp: "iti",
-  /*#cmft*/ description: "Rapid-fire mind-guided laser weapon.\nShoots quickfire bursts of plasma bolts.\nAlt-fire to charge a larger explosive bolt.",
+  /*#cmft*/ description:
+    "Rapid-fire mind-guided laser weapon.\nShoots quickfire bursts of plasma bolts.\nAlt-fire to charge a larger explosive bolt.",
   /*#cmft*/ details:
     "After many field reports of users struggling to deal with larger (groups of) targets, ITI added the alternate fire: a larger bolt with explosive potential.\nUnfortunately, some shot speed was lost in the process, but the power use per shot is still much lower than the Laser Caster, its main competitor in the role, so many (mostly newer) users swear by this weapon.",
   image: "weapon.iti-energy-repeater.item",
@@ -866,9 +893,21 @@ Registries.items.add("recycle-mounted", {
         components: [
           { type: "extra-updates", amount: 1 },
           { type: "movement", speed: 15 },
-          { type: "trail", shape: "rhombus", colours: [[80, 62, 55, 100]] },
-          { type: "shape-drawer", shape: "rhombus", fill: "#cd9f8b", width: 12, height: 2 },
-          { type: "damage", damageType: "ballistic", amount: 15, spread: 4 },
+          { type: "trail", shape: "rhombus", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77] },
+          { type: "shape-drawer", shape: "rhombus", fill: 0x85776fff, width: 12, height: 2 },
+          { type: "damage", damageType: "ballistic", amount: 12, spread: 4 },
+        ],
+      },
+      "copper-bullet": {
+        lifetime: 30,
+        light: 30,
+        hitSize: 2.5,
+        components: [
+          { type: "extra-updates", amount: 1 },
+          { type: "movement", speed: 15 },
+          { type: "trail", shape: "rhombus", colours: [0xf8e6a577, 0x877d5a77, 0x4c4c4c77, 0x3f3f3f77] },
+          { type: "shape-drawer", shape: "rhombus", fill: 0xffa37dff, width: 12, height: 2 },
+          { type: "damage", damageType: "ballistic", amount: 10, spread: 3 },
         ],
       },
     },
@@ -890,7 +929,8 @@ Registries.items.add("scrap-artillery", {
   type: "turret-item",
   name: "240mm Artillery Emplacement Gun",
   marketValue: 770,
-  /*#cmft*/ description: "Large scrap gun, to be mounted on a Turret Controller. Shoots long-range, fast-moving solid shots made of 4 material ingots.",
+  /*#cmft*/ description:
+    "Large scrap gun, to be mounted on a Turret Controller. Shoots long-range, fast-moving solid shots made of 4 material ingots.",
   baseSize: 2,
   image: "weapon.tank-gun.item",
   shootX: 30,
@@ -1035,9 +1075,17 @@ Registries.items.add("deathbringer-turret", {
 //Ammo
 Registries.items.add("scrap-bullet", {
   name: "Scrap Bullet",
-  marketValue: 0.01,
-  /*#cmft*/ description: "A tiny piece of scrap, fashioned into a sharp bullet.",
+  marketValue: 0.04,
+  /*#cmft*/ description: "A sharp bullet with a scrap tip, propelled by exploding coal dust.",
+  /*#cmft*/ details: "No, this wouldn't work in real life. No, I don't care.",
   image: "item.scrap-bullet",
+  stackSize: 10000,
+});
+Registries.items.add("copper-bullet", {
+  name: "Copper Bullet",
+  marketValue: 0.06,
+  /*#cmft*/ description: "A slightly weaker bullet with a soft copper tip. Automatable, though.",
+  image: "item.copper-bullet",
   stackSize: 10000,
 });
 Registries.items.add("scrap-rocket", {
@@ -1052,7 +1100,8 @@ Registries.items.add("iti-energy-cell", {
   type: "portable-battery",
   name: "Energy Cell",
   marketValue: 100,
-  /*#cmft*/ description: "A kind of battery manufactured by InfiniTech Industries.\nUse in air to instantly charge yourself with the battery's energy.",
+  /*#cmft*/ description:
+    "A kind of battery manufactured by InfiniTech Industries.\nUse in air to instantly charge yourself with the battery's energy.",
   /*#cmft*/ details:
     "Possibly the oldest product of InfiniTech Industries, predating the name itself - several of these still hold the inscription 'Infinity Technologies' on their back sides.\nIt's probably just a hydrogen fuel cell, yet almost every fielded construct carries at least a few of these with them, just in case.",
   image: "item.iti-energy-cell",

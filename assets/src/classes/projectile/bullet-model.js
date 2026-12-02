@@ -1,4 +1,8 @@
+import { constructFromType } from "../../core/constructor.js";
+import { hashobj } from "../../core/hash.js";
 import { rnd, time } from "../../core/number.js";
+import { Registries } from "../../core/registry.js";
+/**@import Integrate from "../../lib/integrate.js";*/
 import { Model } from "../component-model/model.js";
 import {
   BulletComponent,
@@ -12,6 +16,28 @@ import { BulletInstance } from "./bullet.js";
 
 /** @extends {Model<BulletComponent, BulletInstance>} */
 export class BulletModel extends Model {
+  name;
+  /** Map of base names -> (Map of object hashes -> indices) @type {Map<string, Map<number, number>>} */
+  static defs = new Map();
+  /** Ensures that a model is only created once. Adds to the bullet registry. */
+  static constructOnce(def, base_name) {
+    base_name ??= "gbl";
+    // Get id map for this base
+    const ds = this.defs.getOrInsertComputed(base_name, () => new Map());
+    // Get id for this definition
+    const id = ds.getOrInsert(hashobj(def), ds.size), rname = id ? `${base_name}\$${id}` : base_name;
+    // Get from registry on insert into it
+    const present = Registries.bullets.tryGet(rname)
+    if (present !== null) return present;
+    else {
+      def.name = base_name;
+      const inst = constructFromType(def, this);
+      delete def.name;
+      Registries.bullets.add(rname, inst);
+      return inst;
+    }
+  }
+  static temp = 0;
   // Core properties
   lifetime = 60;
   collides = true;
@@ -23,6 +49,7 @@ export class BulletModel extends Model {
   }
   init() {
     super.init();
+    this.name ??= `tmp${BulletModel.temp++}`
 
     if (!this.hasOneOf(DisableDefaultVFXComponent, ExpiryVFXComponent, ExplosionComponent)) this.add(ExpiryVFXComponent, { effect: "explosion~5" });
 

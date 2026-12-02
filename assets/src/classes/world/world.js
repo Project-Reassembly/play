@@ -354,7 +354,7 @@ class World {
     if (!this.chunks) throw new Error("The world has not been generated!");
     let cr = this.chunks[j];
     if (cr) cr[i] = chnk;
-    return chunk;
+    return chnk;
   }
   chunk(i, j) {
     if (!this.chunks) throw new Error("The world has not been generated!");

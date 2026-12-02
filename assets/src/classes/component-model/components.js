@@ -1,4 +1,4 @@
-import { constructFromType } from "../../core/constructor.js";
+import { constructModelComponent } from "../../core/constructor.js";
 import { TypeRegistries } from "../../core/registry.js";
 /** @import Integrate from "../../lib/integrate.js" */
 /** @template V */
@@ -54,7 +54,7 @@ export class HasComponents {
   /** Adds a new component. @template {V} T @param {Integrate.TypedConstructor<T>} T @param {Integrate.Unconstructed<T>} data  @returns {T} */
   add(T, data = {}) {
     this.#checkT(T);
-    const item = constructFromType(data, T);
+    const item = constructModelComponent(data, T, this);
     const ofthistype = this.#map.get(T);
     if (!ofthistype) this.#map.set(T, [item]);
     else ofthistype.push(item);
@@ -63,7 +63,7 @@ export class HasComponents {
   /** Adds many components of the same type. @template {V} T @param {Integrate.TypedConstructor<T>} T @param {Integrate.Unconstructed<T>[]} data  @returns {T[]} */
   addMany(T, ...data) {
     this.#checkT(T);
-    const items = data.map((d) => constructFromType(d, T));
+    const items = data.map((d) => constructModelComponent(d, T, this));
     const present = this.#map.get(T);
     if (!present) this.#map.set(T, items);
     else present.push(...items);

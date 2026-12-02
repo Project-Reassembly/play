@@ -1,4 +1,4 @@
-import { constructFromType } from "../../core/constructor.js";
+import { constructFromType, constructWRT } from "../../core/constructor.js";
 import { roundNum, time } from "../../core/number.js";
 import { Registries } from "../../core/registry.js";
 import { autoScaledEffect } from "../../play/effects.js";
@@ -40,9 +40,9 @@ class Weapon extends Equippable {
   init() {
     super.init();
     this.shoot = constructFromType(this.shoot, WeaponShootConfiguration);
-    this.bullets = constructFromType(this.bullets, WeaponBulletConfiguration);
+    this.bullets = constructWRT(this.bullets, WeaponBulletConfiguration, this.registryName);
     if (this.altShoot) this.altShoot = constructFromType(this.altShoot, WeaponShootConfiguration);
-    if (this.altBullets) this.altBullets = constructFromType(this.altBullets, WeaponBulletConfiguration);
+    if (this.altBullets) this.altBullets = constructWRT(this.altBullets, WeaponBulletConfiguration, this.registryName);
   }
 
   /**@param {EquippedEntity} holder  */
@@ -217,11 +217,12 @@ export function infoOfShootPattern(shoot, bullets, usage = 1, powerUse = 0) {
   let s = /*#cmft*/ `  #[0x00ffac]-${roundNum((60 / (shoot.reload + shoot.charge)) * count, 2)}#-- shots/s\n`;
   if (shoot.pattern.spacing || shoot.pattern.spread)
     s += /*#cmft*/ `  #[0x00ffac]-${roundNum(shoot.pattern.spacing * shoot.pattern.amount + shoot.pattern.spread, 2)}°#-- inaccuracy\n`;
-  if (shoot.charge) s += /*#cmft*/ `  #[0x00ffac]-${time(shoot.charge)}s#-- charge-up\n`;
+  if (shoot.charge) s += /*#cmft*/ `  #[0x00ffac]-${time(shoot.charge)}#-- charge-up\n`;
 
-  for (const ammo in bullets.ammos) {
+  for (const ammo in bullets.types) {
+    const blt = bullets.types[ammo];
     const i = Registries.items.tryGet(ammo);
-    s += `  #=-[${i?.image ? `#>>${i.image}` : ` #e-${shortenedNumber(shoot.power / count)} `}#=-${i?.name ?? "Power"} ${usage > 1 ? `x${usage}` : ""}#=-]\n  #=-| ${bullets.getAmmo(ammo).createInfo().replaceAll("\n", "\n  #=-| ").trim()}\n`;
+    s += `  #=-[${i?.image ? `#>>${i.image}` : ` #e-${shortenedNumber(shoot.power / count)} `}#=-${i?.name ?? "Power"} ${usage > 1 ? `x${usage}` : ""}#=-]\n  #=-| ${blt.createInfo().replaceAll("\n", "\n  #=-| ").trim()}\n`;
   }
   return s;
 }

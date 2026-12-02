@@ -444,9 +444,11 @@ const propertyReplacements = [
   ['"recipe":', "®"],
   [/{"item":"nothing","count":[0-9]+,"tags":\[[^}]*\]}/gi, "л", '{"item":"nothing","count":0,"tags":[]}'],
   ['"item":', "ī"],
+  ['"items":', "ị"],
   ['"tags":', "θ"],
   ['"count":', "©"],
   ['"inventory":', "ѝ"],
+  ['"result":', "ɽ"],
   ['"size":', "∫"],
   ["null", "ⁿ"],
   ["[ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ,ⁿ]", "ɴ"],
@@ -465,6 +467,8 @@ const propertyReplacements = [
   ['"money":', "⅘"],
   ['"world":', "ɰ"],
   ['"plasma":', "℗"],
+  ['"fuel":', "ᶠ"],
+  ['"filter":', "ɸ"],
   ["ⁿ,", "њ"],
   ["ɴ,", "ñ"],
   ["л,", "ň"],
@@ -479,35 +483,20 @@ const propertyReplacements = [
   ['"ammo":', "ɒ"],
 
   ['"stack":', "ɕ"],
+  ['"relations":', "ɾ"],
 ];
 const postDictReplacers = [
   ["},{", "⁺"],
   ["],[", "₊"],
+  ["[]", "ē"],
+  [":{", "ō"],
+  ["[[", "ǎ"],
+  ["]],", "ā"],
+  ["],", "ą"],
+  ["]},", "ᶜ"],
+  ["]}", "¢"],
 ];
-/**
- * Checks for a name in a number-name dictionary, such as the one used in save files..
- * @param {string} name Name to search for
- * @param {[int, string][]} dict Number-Name dictionary to search through.
- * @returns
- */
-function hasNameInDictArray(name, dict) {
-  for (let entry of dict) {
-    if (entry[1] === name) return true;
-  }
-  return false;
-}
 
-const escapeJSON = function (str) {
-  return str
-    .replace(/[\\]/g, "\\\\")
-    .replace(/[\"]/g, '\\"')
-    .replace(/[\/]/g, "\\/")
-    .replace(/[\b]/g, "\\b")
-    .replace(/[\f]/g, "\\f")
-    .replace(/[\n]/g, "\\n")
-    .replace(/[\r]/g, "\\r")
-    .replace(/[\t]/g, "\\t");
-};
 function getGame(name) {
   name ??= "save.game";
   return Serialiser.get(name);
@@ -653,16 +642,17 @@ function loadGame(name) {
 }
 
 function localStorageSpace() {
-  var allStrings = "";
-  for (var key in window.localStorage) {
+  let size = 3;
+  for (const key in window.localStorage) {
     if (window.localStorage.hasOwnProperty(key)) {
-      allStrings += window.localStorage[key];
+      size += sizeKB(window.localStorage[key]);
     }
   }
-  return 3 + sizeKB(allStrings);
+  return size;
 }
 function sizeKB(string) {
-  return string ? string.length / 512 : 0;
+  // len * 2 / 1024 = len << 1 >> 10 = len >> 9
+  return string ? string.length >>> 9 : 0;
 }
 globalThis.preload = async function () {
   ui.set("startable", "false");
@@ -676,7 +666,7 @@ globalThis.preload = async function () {
   loadStats.plr = 0;
   loadStats.totalImages = PreloadRegistries.images.size;
   loadStats.totalCutscenes = PreloadRegistries.cutscenes.size;
-  loadStats.totalPLREntries = PreloadRegistries.vfx.size + PreloadRegistries.bullets.size;
+  loadStats.totalPLREntries = PreloadRegistries.vfx.size + PreloadRegistries.bullets.size + PreloadRegistries.stati.size;
 
   await fonts.load();
   console.log("Loaded fonts.");
@@ -690,17 +680,23 @@ globalThis.preload = async function () {
   console.log("Loaded VFX.");
 
   PreloadRegistries.bullets.forEach((el, name) => {
-    if (!Registries.bullets.has(name)) Registries.bullets.add(name, constructFromType(el, BulletModel));
+    BulletModel.constructOnce(el, name);
     loadStats.plr++;
   });
   console.log("Loaded bullets.");
 
+  PreloadRegistries.stati.forEach((el, name) => {
+    if (!Registries.statuses.has(name)) Registries.statuses.add(name, constructFromType(el, StatusEffect));
+    loadStats.plr++;
+  });
+  console.log("Loaded status effects.");
+
   PreloadRegistries.images.forEach((el, name) => {
     if (el.type === "repo") {
       console.log("repository - ", el.items);
-      [...el.items].forEach(x => {
-        if (!Registries.images.has(x[0])) Registries.images.add(x[0], new ImageContainer(x[1] ?? x[0]));
-      });
+      for (const [name, path] of el.items) {
+        if (!Registries.images.has(name)) Registries.images.add(name, new ImageContainer(path ?? name));
+      }
     } else if (!Registries.images.has(name)) Registries.images.add(name, new ImageContainer(el.path));
   });
   await Registries.images.forEachAsync(async (el, name) => {
@@ -712,10 +708,6 @@ globalThis.preload = async function () {
     loadStats.cutscenes++;
   });
   console.log(`Loaded ${loadStats.cutscenes}/${loadStats.totalCutscenes} cutscenes.`);
-
-  PreloadRegistries.stati.forEach((el, name) => {
-    if (!Registries.statuses.has(name)) Registries.statuses.add(name, constructFromType(el, StatusEffect));
-  });
 
   loadStats.hide();
   console.log("All assets loaded.");

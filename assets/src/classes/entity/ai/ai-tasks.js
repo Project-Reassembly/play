@@ -86,7 +86,7 @@ export class ShootBulletsTask extends AITask {
   effect = "none";
   timer = new Timer();
   init(){
-    this.bullet = constructFromType(this.bullet, BulletModel);
+    this.bullet = BulletModel.constructOnce(this.bullet, "$ais");
   }
   /**
    * @param {AI} ai
@@ -135,7 +135,7 @@ export class CreateBulletsTask extends AITask {
   init() {
     super.init();
     this.pattern = constructFromType(this.pattern, ShootPattern);
-    this.bullet = constructFromType(this.bullet, BulletModel);
+    this.bullet = BulletModel.constructOnce(this.bullet, "$aic");
   }
   /**
    * @param {AI} ai

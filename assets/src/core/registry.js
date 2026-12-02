@@ -38,13 +38,13 @@ const Registries = Object.freeze(
     corps = new Integrate.Registry();
     /**@readonly @type {Integrate.Registry<WorldEvent>} */
     events = new Integrate.Registry();
-    // Preload registries
-    /**@readonly @type {Integrate.Registry<Cutscene>} */
-    cutscenes = new Integrate.Registry();
-    /**@readonly @type {Integrate.Registry<BulletModel>} */
-    bullets = new Integrate.Registry();
-    /**@readonly @type {Integrate.Registry<VisualEffect>} */
-    vfx = new Integrate.Registry();
+    // Preload / Static registries
+    /**@readonly @type {Integrate.StaticRegistry<Cutscene>} */
+    cutscenes = new Integrate.StaticRegistry();
+    /**@readonly @type {Integrate.StaticRegistry<BulletModel>} */
+    bullets = new Integrate.StaticRegistry();
+    /**@readonly @type {Integrate.StaticRegistry<VisualEffect>} */
+    vfx = new Integrate.StaticRegistry();
     // Slightly odd registries
     /**@readonly @type {Integrate.Registry<[string[], string[]]>} */
     deathmsg = new Integrate.Registry();
@@ -59,6 +59,7 @@ const Registries = Object.freeze(
     );
   })(),
 );
+globalThis.regs = Registries;
 
 const TypeRegistries = Object.freeze(
   new (class TypeRegistries {

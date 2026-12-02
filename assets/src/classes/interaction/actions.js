@@ -1,4 +1,4 @@
-import { construct, constructFromRegistry, constructFromType } from "../../core/constructor.js";
+import { construct, constructFromRegistry } from "../../core/constructor.js";
 import { clamp, rnd } from "../../core/number.js";
 import { Registries, TypeRegistries } from "../../core/registry.js";
 import { game } from "../../play/game.js";
@@ -463,7 +463,7 @@ export class FireBulletAction extends DialogueAction {
   speedMultMax = 1;
   rotationOverride = NaN;
   init() {
-    this.bullet = constructFromType(this.bullet, BulletModel);
+    this.bullet = BulletModel.constructOnce(this.bullet, "$dlf");
   }
   /**
    * @param {InteractableEntity} entity

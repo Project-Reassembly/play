@@ -27,9 +27,10 @@ class WeaponBulletConfiguration {
   types = {};
   /** Bullet models to hide from in-game documentation. */
   unbrowsable = [];
-  init() {
+  /** @param {string} modelname  */
+  init(modelname) {
     for (const name in this.types) {
-      this.types[name] = constructFromType(this.types[name], BulletModel);
+      this.types[name] = BulletModel.constructOnce(this.types[name], modelname);
     }
   }
   /** @template {string|string[]} T @param {T} ammo @returns {T extends string[] ? BulletModel[] : (BulletModel|undefined)} */

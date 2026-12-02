@@ -114,12 +114,25 @@ class Shr3 {
     this.jsr ^= this.jsr << 5;
     return (this.jsr >>> 0) / 4294967295;
   }
+  randint() {
+    this.jsr ^= this.jsr << 17;
+    this.jsr ^= this.jsr >> 13;
+    this.jsr ^= this.jsr << 5;
+    return (this.jsr >>> 0);
+  }
   static next(prev) {
     prev = prev >>> 0;
     prev ^= prev << 17;
     prev ^= prev >> 13;
     prev ^= prev << 5;
     return (prev >>> 0) / 4294967295;
+  }
+  static nextint(prev) {
+    prev = prev >>> 0;
+    prev ^= prev << 17;
+    prev ^= prev >> 13;
+    prev ^= prev << 5;
+    return (prev >>> 0);
   }
 }
 let rng1 = new Shr3();

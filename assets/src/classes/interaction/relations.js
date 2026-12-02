@@ -28,7 +28,7 @@ export class RelationManager {
     // add new one
     if (npc) this.#raw.set(`${npc}`, 1.5);
     this.#bf = npc;
-    game.player.dialogue.forEach((v) => v.updateNode());
+    game.player.dialogue.forEach(v => v.updateNode());
   }
   /** Makes an NPC your friend - a flat +1 relation. Will override BF/ME mechanics. @param {string} npc */
   addFriend(npc) {
@@ -58,7 +58,7 @@ export class RelationManager {
     // promote new one
     if (npc) this.#raw.set(`${npc}`, -1.5);
     this.#me = npc;
-    game.player.dialogue.forEach((v) => v.updateNode());
+    game.player.dialogue.forEach(v => v.updateNode());
   }
 
   /** Returns the relation value for an NPC. @param {string} npc */
@@ -74,8 +74,7 @@ export class RelationManager {
   /** Changes the relation value for an NPC by adding a number. Use negative numbers to reduce relation instead. Will constrain properly. @param {string} npc */
   addRelation(npc, number) {
     if (this.#bf === npc) this.#raw.set(npc, clamp((this.#raw.get(npc) ?? 0) + number, 1.5, 2));
-    else if (this.#me === npc)
-      this.#raw.set(npc, clamp((this.#raw.get(npc) ?? 0) + number, -2, -1.5));
+    else if (this.#me === npc) this.#raw.set(npc, clamp((this.#raw.get(npc) ?? 0) + number, -2, -1.5));
     else this.#raw.set(`${npc}`, clamp((this.#raw.get(npc) ?? 0) + number, -1, 1));
   }
 
@@ -88,26 +87,28 @@ export class RelationManager {
     return this.#me;
   }
   serialise() {
-    return { relations: [...this.#raw.entries()] };
+    return [...this.#raw.entries()];
   }
   /** @param {typeof RelationManager.prototype.serialise extends () => infer R ? R : never} created  */
   static deserialise(created) {
     const rm = new this();
-    const raw = new Map(created.relations);
-    for (const [type, relation] of raw) {
-      if (relation >= 1.5) rm.setBestFriend(type);
-      else if (relation <= -1.5) rm.setMortalEnemy(type);
+    if (created instanceof Array) {
+      const raw = new Map(created);
+      for (const [type, relation] of raw) {
+        if (relation >= 1.5) rm.setBestFriend(type);
+        else if (relation <= -1.5) rm.setMortalEnemy(type);
+      }
+      rm.#raw = raw;
     }
-    rm.#raw = raw;
     return rm;
-    console.log(rm);
   }
-  /** @type {[import("../../core/color.js").color,import("../../core/color.js").color,import("../../core/color.js").color]} */
+  /** @import {color} from "../../core/color.js" */
+  /** @type {[color,color,color]} */
   static relationCols = [col.red, col.yellow, col.green];
-  /** @type {[import("../../core/color.js").color,import("../../core/color.js").color]} */
-  static bfCols = [col.cyan, col.from(255, 160, 170)];
-  /** @type {[import("../../core/color.js").color,import("../../core/color.js").color]} */
-  static meCols = [col.black, col.from(128, 0, 255)];
+  /** @type {[color,color]} */
+  static bfCols = [col.cyan, 0xffa0aaff];
+  /** @type {[color,color]} */
+  static meCols = [col.black, 0x8000ffff];
   static createRelationGradients() {
     const rg = createGraphics(100, 1);
     const bfg = createGraphics(100, 1);
@@ -126,6 +127,9 @@ export class RelationManager {
     this.relgradient = rg.get();
     this.bfgradient = bfg.get();
     this.megradient = meg.get();
+    rg.remove();
+    bfg.remove();
+    meg.remove();
   }
   static relgradient;
   static bfgradient;

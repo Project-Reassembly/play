@@ -114,6 +114,9 @@ add("accessory.trading-card", "assets/textures/item/trading-card.png");
 //Items > Ammo
 add("item.scrap-bullet", "assets/textures/item/scrap-bullet.png");
 add("item.scrap-rocket", "assets/textures/item/scrap-rocket.png");
+
+add("item.copper-bullet", "assets/textures/item/copper-bullet.png");
+
 add("item.iti-energy-cell", "assets/textures/item/iti-energy-cell.png");
 add("item.iti-plasma-cell", "assets/textures/item/iti-plasma-cell.png");
 add("item.iti-destabilised-cell", "assets/textures/item/iti-destabilised-cell.png");
